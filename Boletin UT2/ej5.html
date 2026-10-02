@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let anio = parseInt(prompt("Indica el año: "));
+
+        let esBisiesto = false;
+        if (anio % 400 == 0 || anio % 4 == 0 && anio % 100 != 0) {
+            esBisiesto = true;
+        }
+
+        console.log(esBisiesto);
+    </script>
+</body>
+
+</html>

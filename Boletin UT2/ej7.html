@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const precio = 20;
+        const pagado = 134;
+
+        let cambio = pagado - precio;
+        let cantidad;
+
+        console.log("Cambio:", cambio, "€");
+
+        if (cambio >= 500) {
+            cantidad = Math.floor(cambio / 500);
+            console.log(cantidad + " x 500 €");
+            cambio = cambio % 500;
+        }
+        if (cambio >= 200) {
+            cantidad = Math.floor(cambio / 200);
+            console.log(cantidad + " x 200 €");
+            cambio = cambio % 200;
+        }
+        if (cambio >= 100) {
+            cantidad = Math.floor(cambio / 100);
+            console.log(cantidad + " x 100 €");
+            cambio = cambio % 100;
+        }
+        if (cambio >= 50) {
+            cantidad = Math.floor(cambio / 50);
+            console.log(cantidad + " x 50 €");
+            cambio = cambio % 50;
+        }
+        if (cambio >= 20) {
+            cantidad = Math.floor(cambio / 20);
+            console.log(cantidad + " x 20 €");
+            cambio = cambio % 20;
+        }
+        if (cambio >= 10) {
+            cantidad = Math.floor(cambio / 10);
+            console.log(cantidad + " x 10 €");
+            cambio = cambio % 10;
+        }
+        if (cambio >= 5) {
+            cantidad = Math.floor(cambio / 5);
+            console.log(cantidad + " x 5 €");
+            cambio = cambio % 5;
+        }
+        if (cambio >= 2) {
+            cantidad = Math.floor(cambio / 2);
+            console.log(cantidad + " x 2 €");
+            cambio = cambio % 2;
+        }
+        if (cambio >= 1) {
+            cantidad = Math.floor(cambio / 1);
+            console.log(cantidad + " x 1 €");
+            cambio = cambio % 1;
+        }
+    </script>
+</body>
+
+</html>

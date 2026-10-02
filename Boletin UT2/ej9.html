@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+    <script>
+        let numero = parseFloat(prompt("Introduce un número positivo (0 para terminar):"));
+
+        let menor = numero;
+        let mayor = numero;
+        let suma = 0;
+        let cantidad = 0;
+
+        while (numero > 0) {
+            if (numero < menor) menor = numero;
+            if (numero > mayor) mayor = numero;
+            suma += numero;
+            cantidad++;
+
+            numero = parseFloat(prompt("Introduce otro número positivo (0 para terminar):"));
+        }
+
+        console.log("Menor: " + menor);
+        console.log("Mayor: " + mayor);
+        console.log("Media: " + suma / cantidad);
+    </script>
+</body>
+
+</html>

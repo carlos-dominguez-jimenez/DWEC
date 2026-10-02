@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let n = prompt("Indica un numero: ")
+
+        for (let i = 0; i < n; i++) {
+            console.log(i)
+        };
+
+        console.log("Cuadrados: ")
+        for (let i = 0; i < n; i++) {
+            console.log(Math.pow(i, 2))
+        };
+
+        console.log("Cubos: ")
+        for (let i = 0; i < n; i++) {
+            console.log(Math.pow(i, 3))
+        };
+
+        console.log("Suma: ")
+
+        let a = 0
+        for (let i = 0; i < n; i++) {
+            a+=i
+        };
+        console.log(a)
+
+    </script>
+</body>
+
+</html>

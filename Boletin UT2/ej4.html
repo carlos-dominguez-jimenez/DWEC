@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let hora = parseInt(prompt("Introduzca la hora: "));
+        let minuto = parseInt(prompt("Introduzca los minutos: "));
+
+        let tiempoMInutos = (hora * 60) + minuto;
+
+        if (tiempoMInutos >= 450 && tiempoMInutos <= 840) {
+            console.log("Buenos días");
+        } else if (tiempoMInutos >= 841 && tiempoMInutos <= 1230) {
+            console.log("Buenas tardes");
+        } else {
+            console.log("Buenas noches");
+        }
+    </script>
+</body>
+
+</html>
