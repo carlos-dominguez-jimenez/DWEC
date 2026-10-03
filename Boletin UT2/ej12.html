@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+    <script>
+        let nota;
+        let cancelado = false;
+
+        // Validar: número entre 0 y 10
+        do {
+            let entrada = prompt("Introduce la nota (0-10):");
+
+            if (entrada === null) {
+                cancelado = true;
+                break;
+            }
+
+            nota = parseFloat(entrada.replace(",", "."));
+
+            if (isNaN(nota) || nota < 0 || nota > 10) {
+                alert("Nota no válida. Debe ser un número entre 0 y 10.");
+            }
+        } while (isNaN(nota) || nota < 0 || nota > 10);
+
+        if (!cancelado) {
+            let calificacion;
+
+            if (nota < 5) {
+                calificacion = "SUSPENSO";
+            } else if (nota < 6) {
+                calificacion = "APROBADO";
+            } else if (nota < 7) {
+                calificacion = "BIEN";
+            } else if (nota < 9) {
+                calificacion = "NOTABLE";
+            } else {
+                calificacion = "SOBRESALIENTE";
+            }
+
+            alert("Nota: " + nota + " → " + calificacion);
+        }
+    </script>
+</body>
+
+</html>

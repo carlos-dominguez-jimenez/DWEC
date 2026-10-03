@@ -8,15 +8,44 @@
 
 <body>
     <script>
-        let cantidad = prompt("Introduce la cantidad: ")
+        
+        let op;
+        
+        do{
+            let cantidad = prompt("Introduce la cantidad: ");
 
-        let op = prompt("---Divisas" + "<br>"
-            + "1. Dólar" + "<br>"
-            + "2. Libras" + "<br>"
-            + "3. Yenes" + "<br>"
-            + "4. Franco Suizo" + "<br>"
-            + "5. Corona Noruega" + "<br>"
-        )
+            op = parseInt(prompt(  "--- Divisas ---\n" +
+                "1. Dólar\n" +
+                "2. Libras\n" +
+                "3. Yenes\n" +
+                "4. Franco Suizo\n" +
+                "5. Corona Noruega\n" +
+                "0. Salir"
+            ));
+
+            switch (op) {
+                case 1:
+                    alert(cantidad + " € = " + (cantidad * 1.08).toFixed(2) + " Dólares<br>");
+                    break;
+                case 2:
+                    alert(cantidad + " € = " + (cantidad * 0.85).toFixed(2) + " Libras<br>");
+                    break;
+                case 3:
+                    alert(cantidad + " € = " + (cantidad * 162).toFixed(2) + " Yenes<br>");
+                    break;
+                case 4:
+                    alert(cantidad + " € = " + (cantidad * 0.95).toFixed(2) + " Francos suizos<br>");
+                    break;
+                case 5:
+                    alert(cantidad + " € = " + (cantidad * 11.5).toFixed(2) + " Coronas noruegas<br>");
+                    break;
+                case 0:
+                    alert("Programa finalizado.");
+                    break;
+                default:
+                    alert("Opción no válida. Elige un número del 0 al 5.");
+            }
+        } while(op != 0)
 
         
 

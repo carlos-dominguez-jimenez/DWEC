@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+</head>
+
+<body>
+    <script>
+        let sumaH = 0, contH = 0;
+        let sumaM = 0, contM = 0;
+        let sexo;
+
+        do {
+            // Validar sexo: H, M o * (Cancelar = fin)
+            do {
+                let entrada = prompt("Sexo (H/M) o * para terminar:");
+                sexo = (entrada === null) ? "*" : entrada.trim().toUpperCase();
+
+                if (sexo !== "H" && sexo !== "M" && sexo !== "*") {
+                    alert("Sexo no válido. Escribe H, M o *.");
+                }
+            } while (sexo !== "H" && sexo !== "M" && sexo !== "*");
+
+            if (sexo !== "*") {
+                // Validar sueldo: número entre 1000 y 2000
+                let sueldo;
+                let cancelado = false;
+
+                do {
+                    let entrada = prompt("Sueldo (entre 1000 y 2000 €):");
+
+                    if (entrada === null) {
+                        cancelado = true;
+                        sexo = "*";
+                        break;
+                    }
+
+                    sueldo = parseFloat(entrada.replace(",", "."));
+
+                    if (isNaN(sueldo) || sueldo < 1000 || sueldo > 2000) {
+                        alert("Sueldo no válido. Debe estar entre 1000 y 2000.");
+                    }
+                } while (isNaN(sueldo) || sueldo < 1000 || sueldo > 2000);
+
+                if (!cancelado) {
+                    if (sexo === "H") {
+                        sumaH += sueldo;
+                        contH++;
+                    } else {
+                        sumaM += sueldo;
+                        contM++;
+                    }
+                }
+            }
+        } while (sexo !== "*");
+
+        // Mostrar resultados (evitando dividir entre 0)
+        let mediaH = (contH > 0) ? (sumaH / contH).toFixed(2) + " €" : "sin datos";
+        let mediaM = (contM > 0) ? (sumaM / contM).toFixed(2) + " €" : "sin datos";
+
+        alert("Hombres: " + contH + " → sueldo medio: " + mediaH + "\n" +
+              "Mujeres: " + contM + " → sueldo medio: " + mediaM);
+    </script>
+</body>
+
+</html>

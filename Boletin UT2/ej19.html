@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>¿Dónde está la bolita?</title>
+</head>
+
+<body>
+    <script>
+        let partidas = 0;
+        let aciertos = 0;
+        let jugar = true;
+
+        do {
+            // El ordenador esconde la bolita: 1, 2 o 3 con la misma probabilidad
+            let bolita = Math.floor(Math.random() * 3) + 1;
+
+            let entrada;
+            let eleccion;
+            let valida;
+            let cancelado = false;
+
+            // Validar: el usuario elige 1, 2 o 3
+            do {
+                entrada = prompt("¿Dónde está la bolita?\n" +
+                    "Hay 3 cubiletes: elige 1, 2 o 3");
+
+                if (entrada === null) {
+                    cancelado = true;
+                    break;
+                }
+
+                eleccion = Number(entrada);
+                valida = entrada.trim() !== "" && (eleccion === 1 || eleccion === 2 || eleccion === 3);
+
+                if (!valida) {
+                    alert("Opción no válida. Escribe 1, 2 o 3.");
+                }
+            } while (!valida);
+
+            if (cancelado) {
+                jugar = false;
+            } else {
+                partidas++;
+
+                if (eleccion === bolita) {
+                    aciertos++;
+                    alert("¡Acertaste! La bolita estaba en el cubilete " + bolita + ".");
+                } else {
+                    alert("Fallaste. La bolita estaba en el cubilete " + bolita + ".");
+                }
+
+                // ¿Repetir o salir?
+                let respuesta;
+                do {
+                    let r = prompt("¿Quieres jugar otra vez? (S/N)");
+                    respuesta = (r === null) ? "N" : r.trim().toUpperCase();
+
+                    if (respuesta !== "S" && respuesta !== "N") {
+                        alert("Responde S o N.");
+                    }
+                } while (respuesta !== "S" && respuesta !== "N");
+
+                if (respuesta === "N") {
+                    jugar = false;
+                }
+            }
+        } while (jugar);
+
+        if (partidas > 0) {
+            alert("Fin del juego.\nPartidas: " + partidas + "\nAciertos: " + aciertos);
+        }
+    </script>
+</body>
+
+</html>

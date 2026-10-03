@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Segundos a horas, minutos y segundos</title>
+</head>
+
+<body>
+    <script>
+        let entrada;
+        let total;
+        let valido;
+        let cancelado = false;
+
+        // Validar: entero igual o mayor que 0
+        do {
+            entrada = prompt("Introduce el tiempo en segundos:");
+
+            if (entrada === null) {
+                cancelado = true;
+                break;
+            }
+
+            total = Number(entrada);
+            valido = entrada.trim() !== "" && Number.isSafeInteger(total) && total >= 0;
+
+            if (!valido) {
+                alert("Tiempo no válido. Debe ser un número entero igual o mayor que 0.");
+            }
+        } while (!valido);
+
+        if (!cancelado) {
+            let horas = Math.floor(total / 3600);
+            let resto = total % 3600;
+            let minutos = Math.floor(resto / 60);
+            let segundos = resto % 60;
+
+            alert(total + " segundos = " + horas + " h, " + minutos + " min, " + segundos + " s");
+        }
+    </script>
+</body>
+
+</html>

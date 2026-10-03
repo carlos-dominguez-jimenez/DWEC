@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+</head>
+
+<body>
+    <script>
+        // Monedas de euro, en céntimos, de mayor a menor
+        let valores = [200, 100, 50, 20, 10, 5, 2, 1];
+        let nombres = ["2 €", "1 €", "50 cént.", "20 cént.", "10 cént.", "5 cént.", "2 cént.", "1 cént."];
+
+        let cantidad;
+        let centimos;
+        let cancelado = false;
+        let valida;
+
+        // Validar: número positivo con máximo 2 decimales
+        do {
+            let entrada = prompt("Introduce la cantidad en euros:");
+
+            if (entrada === null) {
+                cancelado = true;
+                break;
+            }
+
+            cantidad = parseFloat(entrada.replace(",", "."));
+            centimos = Math.round(cantidad * 100);
+
+            valida = !isNaN(cantidad) && cantidad > 0 && Math.abs(cantidad * 100 - centimos) < 0.000001;
+
+            if (!valida) {
+                alert("Cantidad no válida. Debe ser positiva y con máximo 2 decimales.");
+            }
+        } while (!valida);
+
+        if (!cancelado) {
+            let resultado = "Cantidad: " + (centimos / 100).toFixed(2) + " €\n\n";
+            let total = 0;
+
+            for (let i = 0; i < valores.length; i++) {
+                let cuantas = Math.floor(centimos / valores[i]);
+                centimos = centimos % valores[i];
+
+                if (cuantas > 0) {
+                    resultado += cuantas + " moneda(s) de " + nombres[i] + "\n";
+                    total += cuantas;
+                }
+            }
+
+            resultado += "\nTotal: " + total + " monedas";
+            alert(resultado);
+        }
+    </script>
+</body>
+
+</html>

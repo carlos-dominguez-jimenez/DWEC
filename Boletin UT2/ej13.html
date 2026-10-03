@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Número de Tarot</title>
+</head>
+
+<body>
+    <script>
+        let dia, mes, anio;
+        let valida = false;
+        let cancelado = false;
+
+        // Pedir la fecha hasta que sea correcta
+        do {
+            let d = prompt("Día de nacimiento:");
+            if (d === null) { cancelado = true; break; }
+
+            let m = prompt("Mes de nacimiento (1-12):");
+            if (m === null) { cancelado = true; break; }
+
+            let a = prompt("Año de nacimiento:");
+            if (a === null) { cancelado = true; break; }
+
+            dia = Number(d);
+            mes = Number(m);
+            anio = Number(a);
+
+            // Días que tiene el mes (con año bisiesto en febrero)
+            let diasMes;
+            switch (mes) {
+                case 4, 6, 9, 11:
+                    diasMes = 30;
+                    break;
+                case 2:
+                    let bisiesto = (anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0;
+                    diasMes = bisiesto ? 29 : 28;
+                    break;
+                default:
+                    diasMes = 31;
+            }
+
+            valida = Number.isInteger(dia) && Number.isInteger(mes) && Number.isInteger(anio)
+                && anio >= 1 && mes >= 1 && mes <= 12 && dia >= 1 && dia <= diasMes;
+
+            if (!valida) {
+                alert("Fecha no válida. Inténtalo de nuevo.");
+            }
+        } while (!valida);
+
+        if (!cancelado) {
+            let suma = dia + mes + anio;
+
+            // Sumar las cifras hasta que quede un solo dígito
+            while (suma > 9) {
+                let cifras = 0;
+                while (suma > 0) {
+                    cifras += suma % 10;
+                    suma = Math.floor(suma / 10);
+                }
+                suma = cifras;
+            }
+
+            alert("Fecha: " + dia + "/" + mes + "/" + anio + "\nTu número de Tarot es: " + suma);
+        }
+    </script>
+</body>
+
+</html>

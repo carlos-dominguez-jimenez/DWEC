@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Decimal a binario</title>
+</head>
+
+<body>
+    <script>
+        let entrada;
+        let numero;
+        let valido;
+        let cancelado = false;
+
+        // Validar: entero positivo
+        do {
+            entrada = prompt("Introduce un número entero positivo:");
+
+            if (entrada === null) {
+                cancelado = true;
+                break;
+            }
+
+            numero = Number(entrada);
+            valido = entrada.trim() !== "" && Number.isSafeInteger(numero) && numero > 0;
+
+            if (!valido) {
+                alert("Número no válido. Debe ser un entero positivo.");
+            }
+        } while (!valido);
+
+        if (!cancelado) {
+            let cociente = numero;
+            let binario = "";
+
+            // Divisiones sucesivas entre 2
+            while (cociente > 0) {
+                let resto = cociente % 2;
+                binario = resto + binario;
+                cociente = Math.floor(cociente / 2);
+            }
+
+            alert(numero + " en binario es: " + binario);
+        }
+    </script>
+</body>
+
+</html>

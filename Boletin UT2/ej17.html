@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Comparar fechas</title>
+</head>
+
+<body>
+    <script>
+        // Pide una fecha completa y la valida. Devuelve null si se pulsa Cancelar.
+        function leerFecha(texto) {
+            let d, m, a;
+            let valida;
+
+            do {
+                d = prompt(texto + " - Día:");
+                if (d === null) return null;
+
+                m = prompt(texto + " - Mes (1-12):");
+                if (m === null) return null;
+
+                a = prompt(texto + " - Año:");
+                if (a === null) return null;
+
+                let dia = Number(d);
+                let mes = Number(m);
+                let anio = Number(a);
+
+                // Días que tiene el mes (con año bisiesto en febrero)
+                let diasMes;
+                switch (mes) {
+                    case 4:
+                    case 6:
+                    case 9:
+                    case 11:
+                        diasMes = 30;
+                        break;
+                    case 2:
+                        let bisiesto = (anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0;
+                        diasMes = bisiesto ? 29 : 28;
+                        break;
+                    default:
+                        diasMes = 31;
+                }
+
+                valida = Number.isInteger(dia) && Number.isInteger(mes) && Number.isInteger(anio)
+                    && anio >= 1 && mes >= 1 && mes <= 12 && dia >= 1 && dia <= diasMes;
+
+                if (!valida) {
+                    alert("Fecha no válida. Inténtalo de nuevo.");
+                } else {
+                    return { dia: dia, mes: mes, anio: anio };
+                }
+            } while (!valida);
+        }
+
+        let f1 = leerFecha("Primera fecha");
+        let f2 = null;
+
+        if (f1 !== null) {
+            f2 = leerFecha("Segunda fecha");
+        }
+
+        if (f1 !== null && f2 !== null) {
+            // Convertimos cada fecha en un número AAAAMMDD para compararlas
+            let n1 = f1.anio * 10000 + f1.mes * 100 + f1.dia;
+            let n2 = f2.anio * 10000 + f2.mes * 100 + f2.dia;
+
+            let texto1 = f1.dia + "/" + f1.mes + "/" + f1.anio;
+            let texto2 = f2.dia + "/" + f2.mes + "/" + f2.anio;
+
+            if (n1 < n2) {
+                alert("La fecha anterior es " + texto1 + " (la primera).");
+            } else if (n2 < n1) {
+                alert("La fecha anterior es " + texto2 + " (la segunda).");
+            } else {
+                alert("Las dos fechas son iguales: " + texto1);
+            }
+        }
+    </script>
+</body>
+
+</html>
