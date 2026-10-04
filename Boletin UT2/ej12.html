@@ -8,6 +8,7 @@
 <body>
     <script>
         let nota;
+        let valido;
         let cancelado = false;
 
         // Validar: número entre 0 y 10
@@ -20,11 +21,12 @@
             }
 
             nota = parseFloat(entrada.replace(",", "."));
+            valido = nota >= 0 && nota <= 10;
 
-            if (isNaN(nota) || nota < 0 || nota > 10) {
+            if (!valido) {
                 alert("Nota no válida. Debe ser un número entre 0 y 10.");
             }
-        } while (isNaN(nota) || nota < 0 || nota > 10);
+        } while (!valido);
 
         if (!cancelado) {
             let calificacion;

@@ -23,7 +23,7 @@
             }
 
             total = Number(entrada);
-            valido = entrada.trim() !== "" && Number.isSafeInteger(total) && total >= 0;
+            valido = entrada.trim() !== "" && total % 1 === 0 && total >= 0;
 
             if (!valido) {
                 alert("Tiempo no válido. Debe ser un número entero igual o mayor que 0.");

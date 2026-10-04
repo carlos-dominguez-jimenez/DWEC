@@ -17,11 +17,6 @@
         do {
             entrada = prompt("Introduce un número entero positivo:");
 
-            if (entrada === null) {
-                cancelado = true;
-                break;
-            }
-
             numero = Number(entrada);
             valido = entrada.trim() !== "" && Number.isSafeInteger(numero) && numero > 0;
 
