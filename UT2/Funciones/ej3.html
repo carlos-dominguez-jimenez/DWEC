@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+</head>
+
+<body>
+    <script>
+        function contarVocales(vocales) {
+            let contar = 0;
+            vocales = vocales.toLowerCase();
+
+            for (let i = 0; i < vocales.length; i++) {
+                switch (vocales[i]) {
+                    case "a":
+                    case "e":
+                    case "i":
+                    case "o":
+                    case "u":
+                    case "á":
+                    case "é":
+                    case "í":
+                    case "ó":
+                    case "ú":
+                        contar++;
+                        break;
+                }
+            }
+
+            return contar;
+        }
+
+        let frase = prompt("Introduce una palabra o una frase");
+
+        console.log(contarVocales(frase));
+    </script>
+</body>
+
+</html>

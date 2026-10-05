@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+</head>
+
+<body>
+    <script>
+        function mayor(numeros) {
+            let max = numeros[0];
+
+            for (let i = 1; i < numeros.length; i++) {
+                if (numeros[i] > max) {
+                    max = numeros[i];
+                }
+            }
+            return max;
+        }
+
+        let lista = [];
+        let num;
+
+        do {
+
+            num = Number(prompt("Introduce un número (0 para acabar)."))
+
+            if (num != 0) {
+                lista.push(num);
+            }
+        } while (num != 0)
+
+        let resultado = mayor(lista);
+
+        console.log(resultado);
+    </script>
+</body>
+
+</html>

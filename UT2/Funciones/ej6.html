@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+</head>
+
+<body>
+    <script>
+        function comun(array1, array2) {
+            let array = [];
+            for (i = 0; i < array1.length; i++) {
+                for (j = 0; j < array2.length; j++) {
+                    if (array1[i] == array2[j]) {
+                        array.push(array2[j]);
+                    }
+                }
+            }
+
+            return array;
+        }
+
+        let frase1 = ["hola", "me", "camelo"];
+        let frase2 = ["hola", "em", "camelo"];
+
+        console.log(comun(frase1, frase2));
+    </script>
+</body>
+
+</html>
