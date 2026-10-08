@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+    <script>
+        let num;
+        do {
+            num = parseInt(prompt("Introduce un número entero: "));
+        } while (num == 0 || num < 0);
+
+        console.log("El factorial es: " + factorial(num));
+
+        function factorial(n) {
+            let resultado = 1;
+            for (let i = 1; i <= n; i++) {
+                resultado = resultado * i;
+            }
+            return resultado;
+        }
+    </script>
+</body>
+</html>

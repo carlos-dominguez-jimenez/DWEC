@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+    <script>
+        let array = [1, 2, 3, 4, 5, 6];
+
+        console.log(cuadrado(array));
+        
+        function cuadrado(array) {
+            let arrayLlenar = [];
+            for (let i = 0; i < array.length; i++) {
+                arrayLlenar.push(Math.pow(array[i], 2))
+            }
+
+            return arrayLlenar;
+        }
+    </script>
+</body>
+</html>
