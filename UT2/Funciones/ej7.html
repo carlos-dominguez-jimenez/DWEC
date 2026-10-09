@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+    <script>
+        let array = [1, 2, 3, 4, 5, 6, 7];
+
+        console.log(sumaPares(array));
+        
+        function sumaPares(pares) {
+            let num = 0;
+
+            for (let i = 0; i < pares.length - 1; i++) {
+                if (pares[i] % 2 == 0) {
+                    num += pares[i];
+                }
+            }
+
+            return "La suma de los pares es: " + num;
+        }
+    </script>
+</body>
+</html>
