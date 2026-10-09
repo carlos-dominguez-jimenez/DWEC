@@ -1,6 +1,6 @@
 const display = document.querySelector("#display");
 const buttons = document.querySelectorAll("button");
-
+ 
 buttons.forEach((btn) => {
     btn.addEventListener("click", () =>{
         if(btn.id ==="=") {
@@ -12,6 +12,9 @@ buttons.forEach((btn) => {
         } else if (btn.id === "raiz") {
             display.value = Math.sqrt(eval(display.value));
         } else {
+            if (display.value.includes("Infinity") || display.value.includes("NaN") || display.value.includes("undefined")) {
+                display.value = "";
+            }
             display.value += btn.id;
         }
     } )
