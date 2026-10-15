@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const productos = [{nombre: 'Portátil', precio: 1200}, {nombre: 'Ratón', precio: 25}, {nombre: 'Monitor', precio: 300}];
+
+        const productosTotal = productos.reduce((acumulador, producto) => {return acumulador + producto.precio}, 0);
+
+        console.log(productosTotal);
+    </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+    <script>
+        const productos = [{nombre: 'Portátil', precio: 1200}, {nombre: 'Ratón', precio: 25}, {nombre: 'Monitor', precio: 300}];
+
+        const productosCaros = productos.filter(producto => producto.precio > 100);
+
+        console.log(productosCaros);
+    </script>
+</body>
+</html>
