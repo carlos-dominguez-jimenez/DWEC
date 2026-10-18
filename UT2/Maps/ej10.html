@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+    <script>
+        class DBManager {
+
+  #baseDatos;
+
+  constructor() {
+    this.#baseDatos = new Map();
+  }
+
+  guardar(id, dato) {
+    this.#baseDatos.set(id, dato);
+    return `Dato con ID '${id}' guardado correctamente.`;
+  }
+
+  obtener(id) {
+    if (this.#baseDatos.has(id)) {
+      return this.#baseDatos.get(id);
+    }
+    return null;
+  }
+
+  eliminar(id) {
+    if (this.#baseDatos.has(id)) {
+      this.#baseDatos.delete(id);
+      return `Dato con ID '${id}' eliminado correctamente.`;
+    }
+    return `Error: El ID '${id}' no existe en la base de datos.`;
+  }
+}
+
+const db = new DBManager();
+
+// 1. Probar Guardar
+console.log(db.guardar('usuario_1', { nombre: 'Ana', rol: 'Admin' }));
+
+// 2. Probar Obtener
+console.log(db.obtener('usuario_1')); // Resultado: { nombre: 'Ana', rol: 'Admin' }
+console.log(db.obtener('usuario_anonimo')); // Resultado: null
+
+// 3. Probar Eliminar
+console.log(db.eliminar('usuario_1')); // Resultado: 'Dato con ID...'
+console.log(db.eliminar('usuario_1')); // Resultado: 'Error: El ID...'
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+    <script>
+        
+        const config = { version: 1.0 };
+        const traducciones = new Map();
+        traducciones.set(config, 'Configuración Global');
+
+        
+        const arrayDePares = [...traducciones];
+        console.log(arrayDePares);
+      
+        const nuevoMapTraducciones = new Map(arrayDePares);
+
+        console.log(nuevoMapTraducciones.get(config)); 
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+    <script>
+        const config = { version: 1.0 };
+        
+        const traducciones = new Map();
+        
+        traducciones.set(config, 'Configuración Global');
+
+        for (const [clave, valor] of traducciones.entries()) {
+            console.log(`Clave:`, clave, `, Valor: ${valor}`);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+    <script>
+        const config = { version: 1.0 };
+        
+        const traducciones = new Map();
+        
+        traducciones.set(config, 'Configuración Global');
+
+        function buscarTraduccion(clave) {
+            if (traducciones.has(clave)) {
+                return traducciones.get(clave);
+            } else {
+                return 'Traducción no disponible';
+            }
+        }
+
+        console.log(buscarTraduccion(config))
+    </script>
+</body>
+</html>
