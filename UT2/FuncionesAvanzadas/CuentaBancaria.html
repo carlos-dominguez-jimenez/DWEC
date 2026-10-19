@@ -30,7 +30,8 @@
                 depositar: function (monto) {
                     if (monto > 0) {
                         saldoInicial = saldoInicial + monto;
-                        console.log("Depósito " + saldoInicial);
+                        registrarOperacion("Depósito ", saldoInicial);
+                        return "Depósito existoso"
                     } else {
                         return "Inserte una cantidad posible de depositar";
                     }
@@ -39,14 +40,17 @@
                 retirar: function (monto) {
                     if (monto <= saldoInicial) {
                         saldoInicial = saldoInicial - monto
-                        console.log("Retiro " + saldoInicial)
+                        registrarOperacion("Retiro ", saldoInicial)
+                        return "Retirada exitosa"
                     } else {
                         return "Retiro cancelado."
                     }
                 },
 
                 verHistorial: function () {
-                    return [...historial()];
+                    var copiaHistorial = [...historial];
+
+                    return copiaHistorial;
                 }
             }
         }
@@ -54,7 +58,7 @@
         var cuenta = crearCuentaBancaria("Carlos", 4000);
 
         console.log(cuenta.obtenerTitular());
-        console.log(cuenta.verSaldo);
+        console.log(cuenta.verSaldo());
         console.log(cuenta.depositar(250));
         console.log(cuenta.retirar(100));
         console.log(cuenta.verHistorial());
