@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incrementar</title>
+</head>
+
+<body>
+    <h1>Contador de clics</h1>
+
+    <button onclick="pulsarBoton.incrementar()">Incrementar</button>
+    <button onclick="pulsarBoton.mostrar()">Mostrar</button>
+
+    <script>
+        function crearContador() {
+            let contador = 0;
+
+            return {
+                incrementar: function () { contador++; },
+
+                mostrar: function () { alert("Has pulsado Incrementar " + contador + " veces"); }
+            }
+        }
+
+        let pulsarBoton = crearContador();
+    </script>
+</body>
+
+</html>
+</body>
+
+</html>

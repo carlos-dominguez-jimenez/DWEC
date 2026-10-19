@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta Bnacaria</title>
+</head>
+
+<body>
+
+    <script>
+        function crearCuentaBancaria(titular, saldoInicial) {
+            var saldo = saldoInicial;
+            const historial = [];
+
+            function registrarOperacion(tipo, monto) {
+                historial.push({
+                    tipo: tipo,
+                    monto: monto,
+                    fehca: new Date().toLocaleDateString()
+                });
+            }
+
+            return {
+                obtenerTitular: function () { return titular },
+
+                verSaldo: function () { return ("Saldo disponible: " + saldoInicial + " euros") },
+
+                depositar: function (monto) {
+                    if (monto > 0) {
+                        saldoInicial = saldoInicial + monto;
+                        console.log("Depósito " + saldoInicial);
+                    } else {
+                        return "Inserte una cantidad posible de depositar";
+                    }
+                },
+
+                retirar: function (monto) {
+                    if (monto <= saldoInicial) {
+                        saldoInicial = saldoInicial - monto
+                        console.log("Retiro " + saldoInicial)
+                    } else {
+                        return "Retiro cancelado."
+                    }
+                },
+
+                verHistorial: function () {
+                    return [...historial()];
+                }
+            }
+        }
+
+        var cuenta = crearCuentaBancaria("Carlos", 4000);
+
+        console.log(cuenta.obtenerTitular());
+        console.log(cuenta.verSaldo);
+        console.log(cuenta.depositar(250));
+        console.log(cuenta.retirar(100));
+        console.log(cuenta.verHistorial());
+    </script>
+</body>
+
+</html>
