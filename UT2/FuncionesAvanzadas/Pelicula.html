@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+    <script>
+        class Pelicula {
+            #precioBase
+            _genero;
+
+            constructor (titulo, genero) {
+                this.titulo = titulo;
+                this.genero = genero;
+                this.#precioBase = 5;
+            }
+
+            get precio() {
+                if (this._genero == "Terror" || this._genero == "Estreno") {
+                    return (this.#precioBase + 2) + " euros";
+                }
+                
+                return this.#precioBase + " euros";
+            }
+
+            set genero(cambiarGenero) {
+                if (cambiarGenero == "") {
+                    throw new TypeError ("El género no puede estar vacío");
+                }
+                
+                this._genero = cambiarGenero;
+            }
+        }
+
+        const pelicula1 = new Pelicula("Insidious", "Terror")
+        console.log("Título: " + pelicula1.titulo, "Precio: " + pelicula1.precio)
+
+        try {
+            pelicula1.genero = "Caracol";
+        } catch (error) {
+            console.error("Error capturado: ", error.message)
+        }
+    </script>
+</body>
+</html>

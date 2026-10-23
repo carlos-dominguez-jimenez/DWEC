@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Set idsUnicos</title>
+</head>
+
+<body>
+    <script>
+        const ids = [101, 105, 101, 103, 105];
+        const idsUnicos = new Set(ids);
+
+        console.log(idsUnicos);        // Set(3) { 101, 105, 103 }
+        console.log(idsUnicos.size);   // 3
+
+        alert("Set: " + [...idsUnicos].join(", ") + "\nTamaño: " + idsUnicos.size);
+    </script>
+</body>
+
+</html>

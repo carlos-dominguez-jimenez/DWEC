@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+</head>
+
+<body>
+    <script>
+        class Clase {
+            constructor(nombre, edad) {
+                this.nombre = nombre;
+                this.edad = edad;
+            }
+
+            presentacion(nombre, edad) {
+                return "Hola mi nombre es: " + this.nombre + " y tengo " + this.edad + " años";
+            }
+        }
+
+        const persona = new Clase("Carlos", 21);
+        console.log(persona.presentacion())
+    </script>
+</body>
+
+</html>
