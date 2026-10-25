@@ -8,7 +8,7 @@
 
 <body>
     <script>
-        class Clase {
+        class Persona {
             constructor(nombre, edad) {
                 this.nombre = nombre;
                 this.edad = edad;
@@ -19,8 +19,54 @@
             }
         }
 
-        const persona = new Clase("Carlos", 21);
-        console.log(persona.presentacion())
+        class Operacion {
+            constructor(num1, num2) {
+                this.num1 = num1;
+                this.num2 = num2;
+            }
+
+            static sumar(num1, num2) {
+                return num1 + num2;
+            }
+        }
+
+        class Carrera extends Persona {
+            constructor (nombre, edad, carrera) {
+                super(nombre, edad);
+
+                this.carrera = carrera;
+            }
+
+            presentacion() {
+                    return super.presentacion() + " y " + this.carrera;
+                }
+        }
+
+        class Pelicula {
+            constructor(titulo, genero) {
+                this.titulo = titulo;
+                this.genero = genero;
+            }
+
+            get precio() {
+                if (precio < 0 ) {
+                    return "Precio incorrecto";
+                }
+            }
+
+            set genero(cambiarGenero) {
+                this.genero = cambiarGenero;
+            }
+        }
+
+        const persona = new Persona("Carlos", 21);
+        console.log(persona.presentacion());
+
+        
+        console.log(Operacion.sumar(2, 3));
+
+        const alumno = new Carrera("Juan", 21, "Ingenieria mecáncia");
+        console.log (alumno.presentacion());
     </script>
 </body>
 
