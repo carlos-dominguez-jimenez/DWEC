@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+</head>
+
+<body>
+    <script>
+        const persona = {
+            nombre: "Isabel",
+            edad: 21,
+            estudios: "Grado superior",
+            ejercicio: function () {
+                console.log("Estoy haciendo ejercicio");
+            },
+        }
+
+        console.log(persona.nombre);
+
+        persona.edad = 23;
+        console.log(persona.edad);
+
+        delete persona.estudios;
+        console.log(persona);
+
+        console.log(persona.ejercicio);
+
+        for (const clave in persona) {
+            console.log(`${clave}: ${persona[clave]}`)
+        }
+
+        const persona2 = {
+            name: "Antonio",
+            apellido: "Bueno",
+            edad: 50,
+            caminar: function () {
+                console.log("Caminando por la vida")
+            },
+            correr: function () {
+                console.log("La persona " + this.name + " va corriendo")
+            },
+            trabajo: {
+                name: "Programador",
+                exp: 3,
+                trabajar: function () {
+                    console.log("La persona  tiene " + this.exp + " años de experiencia")
+                }
+            }
+        }
+
+        console.log(persona2.trabajo.name);
+
+        console.log(persona == persona2);
+
+        console.log(persona.nombre == persona2.name);
+    </script>
+</body>
+
+</html>
