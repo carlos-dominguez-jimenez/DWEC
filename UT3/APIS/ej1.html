@@ -1,10 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
 
 </head>
+
 <body>
-    
+    <script>
+        const URL_API = "https://jsonplaceholder.typicode.com/posts";
+
+        //1. metodo get con fetch
+
+        function ejercicio1() {
+            return fetch(URL_API).then(response => response.json()).then(posts => console.log("Ej 1 - Publicaciones: ", posts));
+        }
+
+        //2. GET comprobando response.ok
+        function ejercicio2() {
+            return fetch(URL_APIS).then(response => {
+                if (!response.ok) {
+                    throw new ERROR("ERROR HTTP: " + response.status)
+                }
+                return response.json();
+            }).then(posts => console.log("Ej2 - Publicaciones:", posts)).catch(error => console.error("Ej2 - Error:", error.message));
+        }
+
+        // 3. GET con async/await
+        async function ejercicio3() {
+            try {
+                const response = await fetch(URL_API);
+                if (!response.ok) {
+                    throw new Error("Error HTTP: " + response.status);
+                }
+                const posts = await response.json();
+                console.log("Ej 3 - Publicaciones:", posts);
+            } catch (error) {
+                console.log("Ej 3 - Error:", error.message);
+            }
+        }
+
+        // 4. Post:crear una publicacion
+        async function ejercicio4() {
+            try {
+                const response = await fetch(URL_API, {
+                    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tittle: "Mi nueva publicacion", body: "Contenido de rueba", userId: 1 })
+                });
+                if (!response.ok) throw new Error("Error HTTP: " + response.status);
+                const nueva = await response.json();
+                console.log("Ej4  - Creada:", nueva);
+            } catch (error) {
+                console.error("Ej 4 - Error:", error.message);
+            }
+        }
+
+        // 5.
+        async function ejercicio5() {
+            try {
+                const response = await fetch(URL_API + "/1", {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        id: 1, title: "Título modificado", body: "Cuerpo modificado", userId: 1
+                    })
+                });
+                if (!response.ok) throw new Error("Error HTTP: " + response.status);
+                const actualizada = await response.json();
+                console.log("Ej 5 - Actualizada:", actualizada);
+
+            } catch {
+                console.error("Ej 5 - Error:", error.message);
+            }
+        } 
+
+
+
+        //Ejecutar
+
+        async function main() {
+            await ejercicio1();
+            await ejercicio2();
+            await ejercicio3();
+            await ejercicio4();
+            await ejercicio5();
+        }
+    </script>
 </body>
+
 </html>

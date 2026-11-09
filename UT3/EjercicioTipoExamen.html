@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+    <script>
+        const tareasConDuplicados = ["Comprar pan", "Programar", "Estudiar JS", "Comprar pan", "Estudiar JS", "Comer"];
+
+        // 1. Set a partir del array
+        const tareasUnicas = new Set(tareasConDuplicados);
+
+        // 2. Bucle for .. of sobre el set
+        for (const tarea of tareasUnicas) {
+            //Detener el bucle al encontrar "Comer"
+            if (tarea == "Comer") {
+                break;
+            }
+
+            //Saltarse las treas que contengan pan
+            if (tarea.includes("pan")) {
+                continue;
+            }
+
+            // 3. Imprimir las tareas restantes
+            console.log(tarea);
+        }
+    </script>
+</body>
+</html>
