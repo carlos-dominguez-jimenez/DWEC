@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6: Calendario Futuro a 50 Años</title>
+</head>
+<body>
+<script>
+    // Comprobar que una fecha existe
+    function fechaValida(dia, mes, anio) {
+        if (isNaN(dia) || isNaN(mes) || isNaN(anio)) {
+            return false;
+        }
+        if (anio < 1 || mes < 1 || mes > 12 || dia < 1) {
+            return false;
+        }
+
+        let diasMes;
+        switch (mes) {
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                diasMes = 30;
+                break;
+            case 2:
+                // año bisiesto
+                if ((anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0) {
+                    diasMes = 29;
+                } else {
+                    diasMes = 28;
+                }
+                break;
+            default:
+                diasMes = 31;
+        }
+
+        return dia <= diasMes;
+    }
+
+    // Convertir el número de día (0-6) en nombre
+    function nombreDia(n) {
+        let nombre;
+        switch (n) {
+            case 0:
+                nombre = "domingo";
+                break;
+            case 1:
+                nombre = "lunes";
+                break;
+            case 2:
+                nombre = "martes";
+                break;
+            case 3:
+                nombre = "miércoles";
+                break;
+            case 4:
+                nombre = "jueves";
+                break;
+            case 5:
+                nombre = "viernes";
+                break;
+            default:
+                nombre = "sábado";
+        }
+        return nombre;
+    }
+
+    // Pedir la fecha de nacimiento
+    let dia = parseInt(prompt("Introduce el día de nacimiento:"));
+    let mes = parseInt(prompt("Introduce el mes de nacimiento (1-12):"));
+    let anioNac = parseInt(prompt("Introduce el año de nacimiento:"));
+
+    // Fecha de hoy (en UTC para que el cambio de hora no afecte)
+    let ahora = new Date();
+    let anioHoy = ahora.getFullYear();
+    let hoy = new Date(Date.UTC(anioHoy, ahora.getMonth(), ahora.getDate()));
+
+    if (!fechaValida(dia, mes, anioNac)) {
+        alert("Error: la fecha introducida no es válida.");
+    } else if (new Date(Date.UTC(anioNac, mes - 1, dia)) > hoy) {
+        alert("Error: la fecha de nacimiento no puede ser posterior a la fecha actual.");
+    } else {
+        let texto = "<h2>Tus próximos 50 cumpleaños</h2>";
+        let contador = 0;
+        let anio = anioHoy;
+
+        // Recorrer años hasta tener 50 cumpleaños
+        while (contador < 50) {
+            let fecha = new Date(Date.UTC(anio, mes - 1, dia));
+
+            // Solo vale si la fecha existe ese año (29/02) y no ha pasado ya
+            if (fecha.getUTCMonth() === mes - 1 && fecha >= hoy) {
+                contador++;
+                texto += contador + ". " + dia + "/" + mes + "/" + anio +
+                         " (cumples " + (anio - anioNac) + "): " +
+                         nombreDia(fecha.getUTCDay()) + "<br>";
+            }
+            anio++;
+        }
+
+        document.write(texto);
+    }
+</script>
+</body>
+</html>
