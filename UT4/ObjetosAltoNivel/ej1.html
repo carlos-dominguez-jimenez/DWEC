@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Página de Prácticas</title>
+</head>
+<body>
+    <h1>Identificador de ventana y título del documento</h1>
+    <p id="mensaje"></p>
+
+    <script>
+        function identificarVentana() {
+            // 1. Asignar el nombre a la ventana actual
+            window.name = "Ventana_Principal";
+
+            // 2. Insertar en el elemento HTML el nombre de la ventana y el título del documento
+            let elemento = document.getElementById("mensaje");
+            elemento.innerHTML = "La ventana se llama " + window.name +
+                                 "</strong> y el título del documento es " +
+                                 document.title + ".";
+        }
+
+        // Llamar a la función
+        identificarVentana();
+    </script>
+</body>
+</html>
