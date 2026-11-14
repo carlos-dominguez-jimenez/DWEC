@@ -2,39 +2,70 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Número del Tarot</title>
+    <title>Ejercicio 1: Número del Tarot</title>
 </head>
 <body>
 <script>
-    // 1. Pedir los datos
+    // Comprobar que una fecha existe
+    function fechaValida(dia, mes, anio) {
+        if (isNaN(dia) || isNaN(mes) || isNaN(anio)) {
+            return false;
+        }
+        if (anio < 1 || mes < 1 || mes > 12 || dia < 1) {
+            return false;
+        }
+
+        let diasMes;
+        switch (mes) {
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                diasMes = 30;
+                break;
+            case 2:
+                // año bisiesto
+                if ((anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0) {
+                    diasMes = 29;
+                } else {
+                    diasMes = 28;
+                }
+                break;
+            default:
+                diasMes = 31;
+        }
+
+        return dia <= diasMes;
+    }
+
+    // Pedir los datos
     let dia = parseInt(prompt("Introduce el día de nacimiento:"));
     let mes = parseInt(prompt("Introduce el mes de nacimiento (1-12):"));
     let anio = parseInt(prompt("Introduce el año de nacimiento:"));
 
-    // 2. Crear las fechas para comparar
+    // Fecha actual
     let hoy = new Date();
-    let nacimiento = new Date(anio, mes - 1, dia);
+    let diaHoy = hoy.getDate();
+    let mesHoy = hoy.getMonth() + 1;
+    let anioHoy = hoy.getFullYear();
 
-    // 3. Validar: que sean números, que la fecha exista y que no sea futura
-    let fechaExiste = nacimiento.getDate() === dia &&
-                      nacimiento.getMonth() === mes - 1 &&
-                      nacimiento.getFullYear() === anio;
-
-    if (isNaN(dia) || isNaN(mes) || isNaN(anio) || !fechaExiste) {
+    if (!fechaValida(dia, mes, anio)) {
         alert("Error: la fecha introducida no es válida.");
-    } else if (nacimiento > hoy) {
-        alert("Error: la fecha de nacimiento no puede ser posterior a la fecha actual.");
+    } else if (anio > anioHoy ||
+              (anio === anioHoy && mes > mesHoy) ||
+              (anio === anioHoy && mes === mesHoy && dia > diaHoy)) {
+        alert("Error: la fecha no puede ser posterior a la fecha actual.");
     } else {
-        // 4. Sumar todas las cifras de la fecha
-        let numero = parseInt(String(dia) + String(mes) + String(anio));
+        // Juntamos las cifras: día + mes + año
+        let numero = parseInt("" + dia + mes + anio);
         let suma;
 
-        // 5. Repetir hasta que quede una sola cifra
+        // Repetir hasta que quede una sola cifra
         do {
             suma = 0;
             while (numero > 0) {
-                suma += numero % 10;      // última cifra
-                numero = Math.floor(numero / 10); // quitar la última cifra
+                suma += numero % 10;
+                numero = Math.floor(numero / 10);
             }
             numero = suma;
         } while (suma > 9);

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5: Cuenta Atrás de Cumpleaños</title>
+</head>
+<body>
+<script>
+    // Pedir los datos
+    let dia = parseInt(prompt("Introduce el día de tu cumpleaños:"));
+    let mes = parseInt(prompt("Introduce el mes de tu cumpleaños (1-12):"));
+
+    // Días máximos del mes (febrero admite 29 por si naces un 29/02)
+    let diasMes;
+    switch (mes) {
+        case 4:
+        case 6:
+        case 9:
+        case 11:
+            diasMes = 30;
+            break;
+        case 2:
+            diasMes = 29;
+            break;
+        default:
+            diasMes = 31;
+    }
+
+    if (isNaN(dia) || isNaN(mes) || mes < 1 || mes > 12 || dia < 1 || dia > diasMes) {
+        alert("Error: la fecha introducida no es válida.");
+    } else {
+        // Fecha de hoy (en UTC para que el cambio de hora no afecte)
+        let ahora = new Date();
+        let anioHoy = ahora.getFullYear();
+        let hoy = new Date(Date.UTC(anioHoy, ahora.getMonth(), ahora.getDate()));
+
+        // Buscar el próximo cumpleaños: este año o, si ya pasó, el siguiente
+        // (si es 29/02, se salta hasta el siguiente año bisiesto)
+        let anio = anioHoy;
+        let proximo;
+        do {
+            proximo = new Date(Date.UTC(anio, mes - 1, dia));
+            anio++;
+        } while (proximo.getUTCMonth() !== mes - 1 || proximo < hoy);
+
+        // Diferencia en días (la resta da milisegundos)
+        let dias = (proximo - hoy) / (1000 * 60 * 60 * 24);
+
+        if (dias === 0) {
+            alert("¡Felicidades!");
+        } else {
+            alert("Faltan " + dias + " días para tu próximo cumpleaños.");
+        }
+    }
+</script>
+</body>
+</html>

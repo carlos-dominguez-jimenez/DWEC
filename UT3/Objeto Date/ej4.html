@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4: Análisis de un Conjunto de Fechas</title>
+</head>
+<body>
+<script>
+    // Pasa una fecha a texto dd/mm/aaaa
+    function formato(fecha) {
+        return fecha.getUTCDate() + "/" + (fecha.getUTCMonth() + 1) + "/" + fecha.getUTCFullYear();
+    }
+
+    // Array donde guardamos las fechas
+    let fechas = [];
+    let texto;
+
+    // Pedir fechas hasta que el usuario escriba "fin"
+    do {
+        texto = prompt("Introduce una fecha (dd/mm/aaaa) o escribe 'fin' para terminar:");
+
+        if (texto !== null && texto.toLowerCase() !== "fin") {
+            let partes = texto.split("/");
+            let dia = parseInt(partes[0]);
+            let mes = parseInt(partes[1]);
+            let anio = parseInt(partes[2]);
+
+            // Usamos UTC para que el cambio de hora no afecte a los segundos
+            let fecha = new Date(Date.UTC(anio, mes - 1, dia));
+
+            // Comprobar que la fecha existe (por ejemplo, 31/02 no existe)
+            if (partes.length === 3 &&
+                fecha.getUTCDate() === dia &&
+                fecha.getUTCMonth() === mes - 1 &&
+                fecha.getUTCFullYear() === anio) {
+                fechas.push(fecha);
+            } else {
+                alert("Fecha no válida, inténtalo de nuevo.");
+            }
+        }
+    } while (texto !== null && texto.toLowerCase() !== "fin");
+
+    if (fechas.length === 0) {
+        alert("No se ha introducido ninguna fecha válida.");
+    } else {
+        // Buscar la menor y la mayor recorriendo el array
+        let menor = fechas[0];
+        let mayor = fechas[0];
+
+        for (let i = 1; i < fechas.length; i++) {
+            if (fechas[i] < menor) {
+                menor = fechas[i];
+            }
+            if (fechas[i] > mayor) {
+                mayor = fechas[i];
+            }
+        }
+
+        // Diferencia en segundos (la resta da milisegundos)
+        let segundos = (mayor - menor) / 1000;
+
+        alert("Has introducido " + fechas.length + " fechas.\n" +
+              "Fecha más antigua: " + formato(menor) + "\n" +
+              "Fecha más reciente: " + formato(mayor) + "\n" +
+              "Diferencia: " + segundos + " segundos");
+    }
+</script>
+</body>
+</html>

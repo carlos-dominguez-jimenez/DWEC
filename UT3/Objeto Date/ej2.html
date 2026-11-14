@@ -2,42 +2,61 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Comparador de Fechas</title>
+    <title>Ejercicio 2: Comparador de Fechas</title>
 </head>
 <body>
 <script>
-    // 1. Pedir la primera fecha
-    let dia1 = parseInt(prompt("Fecha 1 - Introduce el día:"));
-    let mes1 = parseInt(prompt("Fecha 1 - Introduce el mes (1-12):"));
-    let anio1 = parseInt(prompt("Fecha 1 - Introduce el año:"));
+    // Comprobar que una fecha existe
+    function fechaValida(dia, mes, anio) {
+        if (isNaN(dia) || isNaN(mes) || isNaN(anio)) {
+            return false;
+        }
+        if (anio < 1 || mes < 1 || mes > 12 || dia < 1) {
+            return false;
+        }
 
-    // 2. Pedir la segunda fecha
-    let dia2 = parseInt(prompt("Fecha 2 - Introduce el día:"));
-    let mes2 = parseInt(prompt("Fecha 2 - Introduce el mes (1-12):"));
-    let anio2 = parseInt(prompt("Fecha 2 - Introduce el año:"));
+        let diasMes;
+        switch (mes) {
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                diasMes = 30;
+                break;
+            case 2:
+                // año bisiesto
+                if ((anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0) {
+                    diasMes = 29;
+                } else {
+                    diasMes = 28;
+                }
+                break;
+            default:
+                diasMes = 31;
+        }
 
-    // 3. Crear las fechas
-    let fecha1 = new Date(anio1, mes1 - 1, dia1);
-    let fecha2 = new Date(anio2, mes2 - 1, dia2);
+        return dia <= diasMes;
+    }
 
-    // 4. Comprobar que las dos fechas existen
-    let fecha1Valida = fecha1.getDate() === dia1 &&
-                       fecha1.getMonth() === mes1 - 1 &&
-                       fecha1.getFullYear() === anio1;
+    // Pedir las dos fechas
+    let dia1 = parseInt(prompt("Fecha 1 - Día:"));
+    let mes1 = parseInt(prompt("Fecha 1 - Mes (1-12):"));
+    let anio1 = parseInt(prompt("Fecha 1 - Año:"));
 
-    let fecha2Valida = fecha2.getDate() === dia2 &&
-                       fecha2.getMonth() === mes2 - 1 &&
-                       fecha2.getFullYear() === anio2;
+    let dia2 = parseInt(prompt("Fecha 2 - Día:"));
+    let mes2 = parseInt(prompt("Fecha 2 - Mes (1-12):"));
+    let anio2 = parseInt(prompt("Fecha 2 - Año:"));
 
-    // 5. Comparar
-    if (!fecha1Valida || !fecha2Valida) {
-        alert("Error: alguna de las fechas introducidas no es válida.");
-    } else if (fecha1 < fecha2) {
-        alert("La fecha 1 (" + dia1 + "/" + mes1 + "/" + anio1 + ") es anterior a la fecha 2 (" + dia2 + "/" + mes2 + "/" + anio2 + ").");
-    } else if (fecha1 > fecha2) {
-        alert("La fecha 2 (" + dia2 + "/" + mes2 + "/" + anio2 + ") es anterior a la fecha 1 (" + dia1 + "/" + mes1 + "/" + anio1 + ").");
-    } else {
+    if (!fechaValida(dia1, mes1, anio1) || !fechaValida(dia2, mes2, anio2)) {
+        alert("Error: alguna de las fechas no es válida.");
+    } else if (anio1 === anio2 && mes1 === mes2 && dia1 === dia2) {
         alert("Las dos fechas son iguales.");
+    } else if (anio1 < anio2 ||
+              (anio1 === anio2 && mes1 < mes2) ||
+              (anio1 === anio2 && mes1 === mes2 && dia1 < dia2)) {
+        alert("La fecha 1 (" + dia1 + "/" + mes1 + "/" + anio1 + ") es anterior a la fecha 2 (" + dia2 + "/" + mes2 + "/" + anio2 + ").");
+    } else {
+        alert("La fecha 2 (" + dia2 + "/" + mes2 + "/" + anio2 + ") es anterior a la fecha 1 (" + dia1 + "/" + mes1 + "/" + anio1 + ").");
     }
 </script>
 </body>
