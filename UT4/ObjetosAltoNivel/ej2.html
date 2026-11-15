@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificación de protocolo</title>
+</head>
+<body>
+    <h1>Verificación de protocolo de seguridad</h1>
+    <p id="mensaje"></p>
+
+    <script>
+        // 1. Consultar el protocolo de la URL actual
+        let protocolo = location.protocol;
+
+        // 2. Actualizar el título según el protocolo
+        if (protocolo === "https:") {
+            document.title = "[SEGURO] " + document.title;
+        } else if (protocolo === "http:") {
+            document.title = "[NO SEGURO] " + document.title;
+        }
+
+        // 3. Mostrar el protocolo y el título resultante en la página
+        document.getElementById("mensaje").innerHTML =
+            "Protocolo: <strong>" + protocolo + "</strong><br>" +
+            "Título del documento: <strong>" + document.title + "</strong>";
+    </script>
+</body>
+</html>

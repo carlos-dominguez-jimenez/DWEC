@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Comprobación de cookies</title>
+</head>
+<body>
+    <h1>Comprobación de soporte y estado de cookies</h1>
+    <p id="mensaje"></p>
+
+    <script>
+        let mensaje = document.getElementById("mensaje");
+
+        // Comprobar si el navegador tiene las cookies habilitadas
+        if (navigator.cookieEnabled) {
+            mensaje.innerHTML = "Las cookies están habilitadas en este navegador.";
+        } else {
+            mensaje.innerHTML = "<strong>¡Advertencia!</strong> Las cookies están desactivadas. " +
+                                "Algunas funciones de la página pueden no funcionar correctamente.";
+            mensaje.style.color = "red";
+        }
+    </script>
+</body>
+</html>
