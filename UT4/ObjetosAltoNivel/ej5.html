@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha técnica</title>
+</head>
+<body>
+    <h1>Ficha técnica de plataforma y última modificación</h1>
+    <p>Contenido de la página.</p>
+
+    <footer id="pie"></footer>
+
+    <script>
+        // 1. Plataforma del sistema operativo
+        let plataforma = navigator.platform;
+
+        // 2. Fecha y hora de la última modificación del archivo
+        let modificado = document.lastModified;
+
+        // 3. Insertar la información en el pie de página
+        document.getElementById("pie").innerHTML =
+            "Plataforma: <strong>" + plataforma + "</strong> | " +
+            "Última modificación: <strong>" + modificado + "</strong>";
+    </script>
+</body>
+</html>
