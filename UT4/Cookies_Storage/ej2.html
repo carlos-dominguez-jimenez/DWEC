@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Gestión de token de sesión temporal en SessionStorage</h1>
+
+    <input type="text" id="token" placeholder="Escribe un token">
+    <button onclick="iniciarSesion(document.getElementById('token').value)">Iniciar sesión</button>
+    <button onclick="cerrarSesion()">Cerrar sesión</button>
+
+    <p>Abre la consola del navegador (F12) para ver los mensajes.</p>
+    <script>
+        function iniciarSesion(token) {
+            sessionStorage.setItem("sessionToken", token);
+            console.log("Sesión iniciada. Token guardado: " + sessionStorage.getItem("sessionToken"));
+        }
+
+        function cerrarSesion() {
+            sessionStorage.removeItem("sessionToken");
+
+            if (sessionStorage.getItem("sessionToken" === null)) {
+                console.log("Error: el token no se ha borrado");
+            } else {
+                console.log("Sesión cerrada.")
+            }
+        }
+    </script>
+</body>
+
+</html>

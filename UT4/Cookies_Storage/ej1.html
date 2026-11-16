@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+</head>
+
+<body>
+    <h1>Guardar y recuperar un usuario en LocalStorage</h1>
+
+    <input type="text" id="nombre" placeholder="Escribe tu nombre">
+    <button onclick="guardarUsuario(document.getElementById('nombre').value)">Guardar usuario</button>
+    <button onclick="obtenerUsuario()">Obtener usuario</button>
+
+    <script>
+        function guardarUsuario(nombre) {
+            localStorage.setItem('nombreUsuario', nombre);
+        }
+
+        function obtenerUsuario() {
+            let nombre = localStorage.getItem("nombreUsuario");
+
+            if (nombre !== null) {
+                console.log("Usuario activo: " + nombre);
+            } else {
+                console.log("No hay usuario registrado");
+            }
+        }
+    </script>
+</body>
+
+</html>
