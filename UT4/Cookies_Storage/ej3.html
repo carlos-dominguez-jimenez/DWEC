@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+
+    <h2>Configurar Idioma</h2>
+    <p>Haz clic en un botón para ejecutar la función <code>establecerIdioma(idioma)</code>:</p>
+
+    <!-- Botones que llaman a la función con su respectivo parámetro -->
+    <button onclick="establecerIdioma('es')">Establecer en Español ('es')</button>
+    <button onclick="establecerIdioma('en')">Establecer en Inglés ('en')</button>
+
+    <h3>Estado de document.cookie:</h3>
+    <div class="consola" id="mostrar-cookies">Las cookies aparecerán aquí...</div>
+
+    <script>
+        // 1. La función del ejercicio
+        function establecerIdioma(idioma) {
+            document.cookie = `pref_idioma=${idioma}; path=/; max-age=86400`;
+            
+        }
+
+    </script>
+
+</body>
+</html>

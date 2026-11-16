@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4: Tema Visual</title>
+    <style>
+        .dark-mode {
+            background-color: #222;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Ejercicio 4</h1>
+    <p>Comprobación de preferencia de tema visual en localStorage.</p>
+
+    <!-- Botones de prueba: modifican el localStorage directamente sin usar funciones extra -->
+    <button onclick="localStorage.setItem('tema', 'oscuro')">1. Guardar 'oscuro' en memoria</button>
+    <button onclick="localStorage.removeItem('tema'); document.body.classList.remove('dark-mode')">1. Borrar memoria (Reset)</button>
+    <br><br>
+    
+    <!-- Botón del ejercicio -->
+    <button onclick="verificarTema()">2. Verificar Tema (Ejecutar Ejercicio)</button>
+
+    <script>
+        function verificarTema() {
+            const tema = localStorage.getItem('tema');
+
+            if (tema === 'oscuro') {
+                document.body.classList.add('dark-mode');
+            } else if (tema === null) {
+                localStorage.setItem('tema', 'claro');
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5: Limpiar Sesión</title>
+</head>
+<body>
+
+    <h1>Ejercicio 5</h1>
+    <p>Abre las Herramientas de Desarrollador (F12) y ve a la pestaña <b>Consola</b> para ver los resultados.</p>
+
+    <!-- Botón para añadir datos y tener algo que borrar -->
+    <button onclick="sessionStorage.setItem('usuario', 'Admin'); sessionStorage.setItem('token', 'xyz789')">
+        1. Añadir datos de prueba
+    </button>
+    
+    <br><br>
+
+    <!-- Botón que ejecuta la función del ejercicio -->
+    <button onclick="limpiarDatosSesion()">
+        2. Ejecutar limpiarDatosSesion()
+    </button>
+
+    <script>
+        function limpiarDatosSesion() {
+            // 1. Mostramos la cantidad inicial
+            console.log("Elementos antes de limpiar: " + sessionStorage.length);
+            
+            // 2. Borramos todo
+            sessionStorage.clear();
+            
+            // 3. Mostramos la cantidad final (debería ser 0)
+            console.log("Elementos después de limpiar: " + sessionStorage.length);
+        }
+    </script>
+
+</body>
+</html>
