@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <style>
+        .resaltado {
+            background-color: yellow;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!--1-->
+    <h1 id="title">Título original</h1>
+
+    <!--2-->
+    <img id="myImage" src="https://via.placeholder.com/150" alt="Imagen">
+
+    <!--3-->
+    <div id="box">Esta caja se resaltará al cargar</div>
+
+    <!--4-->
+    <p id="paragraph">Este párrafo se pondrá azul</p>
+
+    <!--5-->
+    <button id="addBtn">>Añadir elemento</button>
+    <ul id="list"></ul>
+
+    <!--6-->
+    <p id="deleteParagraph">Este párrafo se eliminará</p>
+    <button id="deleteBtn">Eliminar párrafo</button>
+
+    <!--7-->
+    <div id="content">Contenido original</div>
+
+    <!--8-->
+    <button id="greetBtn">Saludar</button>
+
+    <!--9-->
+    <input id="textInput" type="text" placeholder="Escribe algo">
+    <div id="result"></div>
+
+    <!--10-->
+    <button id="backgroundBtn">Cambiar fondo</button>
+    
+    <script>
+        window.onload = function () {
+            // 1. Cambiar el contenido del h1
+            document.getElementById("title").textContent = "Hola mundo";
+
+            // 2. Cambiar el src de la imagen
+            document.getElementById("myImage").src = "https://via.placeholder.com/300";
+
+            // 3. Añadir la clase "resaltado" al div
+            document.getElementById("box").classList.add("resaltado");
+
+            // 4. Cambiar el color del párrafo a azul
+            document.getElementById("paragraph").style.color = "blue";
+
+            //5. Botón que crea un <li> y lo añade a la lista
+            document.getElementById("addBtn").onclick = function() {
+                let li = document.createElement("li");
+                li.textContent = "Nuevo elemento";
+
+                document.getElementById("list").appendChild(li);
+            };
+
+            // 6. Botón que elimina el párrafo del DOM
+            document.getElementById("deleteBtn").onclick = function () {
+                let parrafo = document.getElementById("deleteParagraph");
+                if (parrafo) {
+                    parrafo.remove();
+                }
+            };
+
+            // 7. Reemplazar el contenido del dix por un <h2>
+            document.getElementById("content").innerHTML = "<h2>Nuevo contenido</h2>";
+
+            //8. Aleerta al hacer clic
+            document.getElementById("greetBtn").onclick = function () {
+                alert("HOLA");
+            };
+
+            //9. Mostrar en el div lo que se escribe en el input
+            document.getElementById("textInput").oninput = function () {
+                document.getElementById("result").textContent = this.value;
+            };
+
+            // 10. Cambiar el color de fondo del body
+            document.getElementById("backgroundBtn").onclick = function () {
+                let colores = ["lightblue", "lightgreen", "lightpink", "lightyellow", "lavender"];
+                let aleatorio = Math.floor(Math.random() * colores.length);
+                document.body.style.backgroundColor = colores[aleatorio];
+            };
+        };
+    </script>
+</body>
+</html>
