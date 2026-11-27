@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Gestor de Incidencias</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .panel { background: #fff; padding: 28px; border-radius: 8px; border: 1px solid #e2e8f0; width: 300px; }
+    input, button { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <form class="panel" id="formLogin">
+    <h2>🔐 Iniciar sesión</h2>
+    <input type="text" placeholder="Usuario" required>
+    <input type="password" placeholder="Contraseña" required>
+    <button type="submit">Entrar</button>
+  </form>
+
+  <script>
+    // Pantalla simulada: guarda un token de prueba y vuelve a la aplicación
+    document.querySelector('#formLogin').addEventListener('submit', (e) => {
+      e.preventDefault();
+      sessionStorage.setItem('token', 'eyJhbGciOiJIUzI1NiJ9.token-simulado.firma');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
