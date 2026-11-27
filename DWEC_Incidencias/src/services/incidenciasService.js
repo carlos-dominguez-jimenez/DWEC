@@ -1,57 +1,53 @@
-// Capa de red: solo Axios, cero DOM.
-import { api } from './api.js';
+const BASE_URL = 'http://localhost:3000/incidencias';
 
 export const IncidenciasService = {
-  // GET con filtros combinados (estado + categoría + texto) mediante `params`
-  // y cancelación con AbortSignal. Con json-server v1 la búsqueda de texto es `titulo:contains`.
-  async listar({ estado = '', categoria = '', texto = '' } = {}, signal) {
-    const params = {};
-    if (estado) params.estado = estado;
-    if (categoria) params.categoria = categoria;
-    if (texto) params['titulo:contains'] = texto;
+  // GET con soporte para búsqueda (?q=) y cancelación (AbortSignal)
+  async listar(query = '', signal) {
+    const url = query
+      ? `${BASE_URL}?q=${encodeURIComponent(query)}`
+      : BASE_URL;
 
-    const { data } = await api.get('/incidencias', { params, signal });
-    return data;
+    const res = await fetch(url, { signal });
+    if (!res.ok) throw new Error(`Error HTTP ${res.status} al cargar incidencias`);
+    return res.json();
   },
 
-  // POST (json-server solo acepta JSON: se extraen los campos del FormData)
+  // POST con FormData para soportar adjuntos
   async crear(formData) {
+    // Nota: json-server básico espera JSON, así que si enviamos a json-server
+    // extraemos los campos; en un backend real (Node/PHP/FastAPI) se envía formData directo.
     const datos = {
       titulo: formData.get('titulo'),
       categoria: formData.get('categoria'),
       estado: 'abierta',
       adjunto: formData.get('archivo')?.name || null
     };
-    const { data } = await api.post('/incidencias', datos);
-    return data;
+
+    const res = await fetch(BASE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos)
+    });
+
+    if (!res.ok) throw new Error('Error al registrar la incidencia');
+    return res.json();
   },
 
-  // PATCH genérico: actualización parcial
-  async actualizar(id, cambios) {
-    const { data } = await api.patch(`/incidencias/${id}`, cambios);
-    return data;
+  // PATCH para actualización parcial de estado
+  async cerrar(id) {
+    const res = await fetch(`${BASE_URL}/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ estado: 'cerrada' })
+    });
+    if (!res.ok) throw new Error('No se pudo cerrar la incidencia');
+    return res.json();
   },
 
-  cerrar(id) {
-    return this.actualizar(id, { estado: 'cerrada' });
-  },
-
-  cambiarPrioridad(id, prioridad) {
-    return this.actualizar(id, { prioridad });
-  },
-
-  destacar(id, destacada) {
-    return this.actualizar(id, { destacada });
-  },
-
+  // DELETE para eliminar el registro
   async eliminar(id) {
-    await api.delete(`/incidencias/${id}`);
-    return true;
-  },
-
-  // Endpoint secundario (opcional) para el panel de métricas
-  async estadoServicio() {
-    const { data } = await api.get('/servicio');
-    return data;
+    const res = await fetch(`${BASE_URL}/${id}`, { method: 'DELETE' });
+    if (!res.ok) throw new Error('No se pudo eliminar la incidencia');
+    return res.status === 204 ? true : res.json();
   }
 };

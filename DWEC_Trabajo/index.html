@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestor de Incidencias - 2º DAW</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 850px; margin: 30px auto; padding: 0 15px; background: #f8fafc; color: #0f172a; }
+    .panel { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px; }
+    .fila { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input, select, button { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-sec { background: #475569; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; transition: opacity .2s; }
+    .card.cerrada { opacity: 0.65; background: #f1f5f9; }
+    .card.destacada { border-color: #f59e0b; box-shadow: 0 0 0 2px #fde68a; }
+    .badge { font-size: 12px; padding: 3px 8px; border-radius: 12px; background: #e0f2fe; color: #0369a1; }
+    .acciones { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-cerrar { background: #16a34a; }
+    .btn-borrar { background: #dc2626; }
+    .estado-msg { grid-column: 1 / -1; text-align: center; padding: 30px; background: #fff; border-radius: 8px; border: 1px dashed #cbd5e1; }
+    /* métricas */
+    .metricas { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .metrica { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; }
+    .metrica span { font-size: 12px; color: #64748b; }
+    .metrica strong { font-size: 22px; }
+    /* skeleton */
+    .skeleton .sk { background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 200% 100%; animation: brillo 1.2s infinite; border-radius: 6px; margin-bottom: 10px; }
+    .sk-badge { height: 18px; width: 60px; } .sk-title { height: 22px; width: 90%; } .sk-line { height: 12px; width: 70%; }
+    @keyframes brillo { to { background-position: -200% 0; } }
+  </style>
+</head>
+<body>
+  <h1>🛠️ Gestor de Incidencias (2º DAW)</h1>
+
+  <!-- Panel de métricas (Promise.allSettled) -->
+  <section id="metricas" class="metricas"></section>
+
+  <!-- Alta (POST con FormData) -->
+  <section class="panel">
+    <h3>Nueva Incidencia</h3>
+    <form id="formIncidencia" class="fila">
+      <input type="text" name="titulo" placeholder="Describe el problema..." required style="flex: 2;">
+      <select name="categoria">
+        <option value="Hardware">Hardware</option>
+        <option value="Software">Software</option>
+        <option value="Red">Red</option>
+      </select>
+      <input type="file" name="archivo" accept="image/*,.pdf">
+      <button type="submit" id="btnCrear">Registrar</button>
+    </form>
+  </section>
+
+  <!-- Búsqueda + filtros + exportación -->
+  <section class="panel">
+    <div class="fila">
+      <input type="search" id="inputBuscar" placeholder="🔍 Buscar incidencias en tiempo real..." style="flex: 1 1 100%;">
+      <select id="filtroEstado">
+        <option value="">Todas</option>
+        <option value="abierta">abierta</option>
+        <option value="cerrada">cerrada</option>
+      </select>
+      <select id="filtroCategoria">
+        <option value="">Todas las categorías</option>
+        <option value="Hardware">Hardware</option>
+        <option value="Software">Software</option>
+        <option value="Red">Red</option>
+      </select>
+      <span style="flex:1"></span>
+      <select id="formatoExport">
+        <option value="csv">CSV</option>
+        <option value="json">JSON</option>
+      </select>
+      <button id="btnExportar" class="btn-sec" type="button">⬇ Exportar informe</button>
+    </div>
+  </section>
+
+  <!-- Contenedor de los 4 estados: Loading / Success / Empty / Error -->
+  <main id="grid" class="grid"></main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

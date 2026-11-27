@@ -1,34 +1,14 @@
 import { IncidenciasService } from './services/incidenciasService.js';
-import { configurarInterceptores, esCancelacion } from './services/api.js';
-import {
-  pintarIncidencias, pintarLoading, pintarError, pintarMetricas,
-  aplicarDestacada, aplicarPrioridad, eliminarTarjeta, descargarInforme
-} from './ui/renderIncidencias.js';
+import { pintarIncidencias, pintarLoading, pintarError } from './ui/renderIncidencias.js';
 
 const grid = document.querySelector('#grid');
 const form = document.querySelector('#formIncidencia');
 const btnCrear = document.querySelector('#btnCrear');
 const inputBuscar = document.querySelector('#inputBuscar');
-const filtroEstado = document.querySelector('#filtroEstado');
-const filtroCategoria = document.querySelector('#filtroCategoria');
-const panelMetricas = document.querySelector('#metricas');
-const formatoExport = document.querySelector('#formatoExport');
-const btnExportar = document.querySelector('#btnExportar');
 
 let controladorBusqueda = null;
-let listaActual = []; // última lista cargada (la que se exporta)
 
-// Seguridad: el token vive en sessionStorage/localStorage; api.js solo recibe callbacks
-configurarInterceptores({
-  obtenerToken: () => sessionStorage.getItem('token') || localStorage.getItem('token'),
-  alExpirarSesion: () => {
-    sessionStorage.removeItem('token');
-    localStorage.removeItem('token');
-    window.location.href = 'login.html';
-  }
-});
-
-// Utilidad Debounce
+// Utilidad Debounce (Bloque 6)
 function debounce(fn, espera = 350) {
   let timer;
   return (...args) => {
@@ -37,58 +17,33 @@ function debounce(fn, espera = 350) {
   };
 }
 
-const filtrosActuales = () => ({
-  estado: filtroEstado.value,
-  categoria: filtroCategoria.value,
-  texto: inputBuscar.value.trim()
-});
-
-// Carga principal: 4 estados + cancelación de la petición anterior
-async function cargarYRenderizar() {
+// Carga principal con gestión de estados y cancelación
+async function cargarYRenderizar(filtro = '') {
   if (controladorBusqueda) controladorBusqueda.abort();
   controladorBusqueda = new AbortController();
 
   pintarLoading(grid);
 
   try {
-    const datos = await IncidenciasService.listar(filtrosActuales(), controladorBusqueda.signal);
-    listaActual = datos;
+    const datos = await IncidenciasService.listar(filtro, controladorBusqueda.signal);
     pintarIncidencias(grid, datos);
   } catch (err) {
-    if (esCancelacion(err)) return; // cancelación intencionada
-    listaActual = [];
+    if (err.name === 'AbortError') return; // Ignoramos cancelaciones intencionadas
     pintarError(grid, err.message);
   }
 }
 
-// Métricas en paralelo: si falla una, la otra se muestra igualmente
-async function cargarMetricas() {
-  const [resLista, resServicio] = await Promise.allSettled([
-    IncidenciasService.listar(),
-    IncidenciasService.estadoServicio()
-  ]);
-
-  const lista = resLista.status === 'fulfilled' ? resLista.value : null;
-  pintarMetricas(panelMetricas, {
-    total: lista?.length ?? null,
-    abiertas: lista ? lista.filter(i => i.estado === 'abierta').length : null,
-    cerradas: lista ? lista.filter(i => i.estado === 'cerrada').length : null,
-    servicio: resServicio.status === 'fulfilled' ? resServicio.value.estado : 'no disponible'
-  });
-}
-
-const refrescarTodo = () => Promise.all([cargarYRenderizar(), cargarMetricas()]);
-
-// 1. Alta de incidencia
+// 1. Alta de incidencia (bloqueando botón para evitar duplicados)
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   btnCrear.disabled = true;
   btnCrear.textContent = 'Guardando...';
 
   try {
-    await IncidenciasService.crear(new FormData(form));
+    const formData = new FormData(form);
+    await IncidenciasService.crear(formData);
     form.reset();
-    await refrescarTodo();
+    await cargarYRenderizar(inputBuscar.value.trim());
   } catch (err) {
     alert(err.message);
   } finally {
@@ -97,12 +52,11 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
-// 2. Buscador (debounce 350 ms) y filtros combinados
-inputBuscar.addEventListener('input', debounce(cargarYRenderizar, 350));
-filtroEstado.addEventListener('change', cargarYRenderizar);
-filtroCategoria.addEventListener('change', cargarYRenderizar);
+// 2. Buscador inteligente (Debounce + AbortController)
+const buscarConRetraso = debounce((texto) => cargarYRenderizar(texto.trim()), 400);
+inputBuscar.addEventListener('input', (e) => buscarConRetraso(e.target.value));
 
-// 3. Delegación de eventos en el grid
+// 3. Delegación de eventos en el grid (Cerrar, Borrar, Reintentar)
 grid.addEventListener('click', async (e) => {
   const boton = e.target.closest('button[data-accion]');
   if (!boton) return;
@@ -111,56 +65,18 @@ grid.addEventListener('click', async (e) => {
 
   try {
     if (accion === 'reintentar') {
-      await refrescarTodo();
+      await cargarYRenderizar(inputBuscar.value.trim());
     } else if (accion === 'cerrar') {
       await IncidenciasService.cerrar(id);
-      await refrescarTodo();
+      await cargarYRenderizar(inputBuscar.value.trim());
     } else if (accion === 'borrar') {
       await IncidenciasService.eliminar(id);
-      eliminarTarjeta(grid, id);
-      listaActual = listaActual.filter(i => String(i.id) !== id);
-      cargarMetricas();
-    } else if (accion === 'destacar') {
-      const inc = listaActual.find(i => String(i.id) === id);
-      await destacarOptimista(id, !inc?.destacada);
+      boton.closest('.card').remove(); // Eliminación visual inmediata
     }
   } catch (err) {
     alert(err.message);
   }
 });
 
-grid.addEventListener('change', (e) => {
-  const select = e.target.closest('select[data-accion="prioridad"]');
-  if (select) cambiarPrioridadOptimista(select.dataset.id, select.value, select.dataset.prev);
-});
-
-// 4. Optimistic UI con rollback
-async function destacarOptimista(id, nuevoValor) {
-  aplicarDestacada(grid, id, nuevoValor); // cambio visual inmediato
-  try {
-    await IncidenciasService.destacar(id, nuevoValor);
-    const inc = listaActual.find(i => String(i.id) === id);
-    if (inc) inc.destacada = nuevoValor;
-  } catch (err) {
-    aplicarDestacada(grid, id, !nuevoValor); // rollback
-    alert(`No se pudo guardar el cambio, se ha revertido.\n${err.message}`);
-  }
-}
-
-async function cambiarPrioridadOptimista(id, nueva, anterior) {
-  aplicarPrioridad(grid, id, nueva);
-  try {
-    await IncidenciasService.cambiarPrioridad(id, nueva);
-    const inc = listaActual.find(i => String(i.id) === id);
-    if (inc) inc.prioridad = nueva;
-  } catch (err) {
-    aplicarPrioridad(grid, id, anterior); // rollback
-    alert(`No se pudo cambiar la prioridad, se ha revertido a "${anterior}".\n${err.message}`);
-  }
-}
-
-// 5. Exportar informe
-btnExportar.addEventListener('click', () => descargarInforme(listaActual, formatoExport.value));
-
 // Arranque inicial
-refrescarTodo();
+cargarYRenderizar();
