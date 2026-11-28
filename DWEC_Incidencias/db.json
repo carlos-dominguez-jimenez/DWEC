@@ -22,5 +22,8 @@
       "id": "Mk0k9-QHazo"
     }
   ],
+  "servicio": {
+    "estado": "operativo"
+  },
   "$schema": "./node_modules/json-server/schema.json"
 }
