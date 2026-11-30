@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+</head>
+
+<body>
+    <button id="'btnCambiar">CAmbiar texto</button>
+    <p id="mensaje">Texto original</p>
+
+    <script>
+        // 1. Obtenemos las referencias a los elementos por su id
+        const boton = document.getElementById('btnCambiar');
+        const parrafo = document.getElementById('mensaje');
+
+        // 2. Registramos el escuchador del evento click
+        boton.addEventListener('click', function () {
+            // 3. Reemplazamos el contenido del párrafo
+            parrafo.textContent = 'Has hecho clic correctamente';
+        });
+    </script>
+</body>
+
+</html>

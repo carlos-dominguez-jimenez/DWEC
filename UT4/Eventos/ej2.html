@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        #caja {
+            border: 3px solid #333;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="caja">Doble click para cambiar de color</div>
+
+    <script>
+        const caja = document.getElementById('caja');
+
+        caja.addEventListener('dblclick', function () {
+            caja.style.backgroundColor = 'green';
+        });
+    </script>
+</body>
+
+</html>

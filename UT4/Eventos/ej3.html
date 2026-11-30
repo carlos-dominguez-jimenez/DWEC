@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+</head>
+
+<body>
+    <div id="tarjeta">Pasa el ratón por encima</div>
+
+    <script>
+        const tarjeta = document.getElementById('tarjeta');
+
+        tarjeta.addEventListener('mouseover', function () {
+            tarjeta.style.border = '3px solid blue';
+        });
+
+        // 3. Al salir el cursor: borde original
+        tarjeta.addEventListener('mouseout', function () {
+            tarjeta.style.border = '3px solid white';
+        });
+    </script>
+</body>
+
+</html>
