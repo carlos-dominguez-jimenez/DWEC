@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>DWEC Simulacro 1 - Carsharing</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; background: #f1f5f9; color: #1e293b; }
+    section { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; }
+    .grid-flota { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+    .card { border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px; }
+    .bateria-baja { border-left: 5px solid #dc2626; background: #fef2f2; }
+    .bateria-ok { border-left: 5px solid #16a34a; background: #f0fdf4; }
+    .inactivo { opacity: 0.5; }
+    .input-mal { border: 2px solid #dc2626; background: #fef2f2; }
+    .input-bien { border: 2px solid #16a34a; background: #f0fdf4; }
+    small { color: #dc2626; display: block; height: 16px; }
+  </style>
+</head>
+<body>
+  <section>
+    <h2>1. Telemetría en Memoria</h2>
+    <button id="btn-telemetria">Analizar Flota en Consola</button>
+  </section>
+  <section>
+    <h2>2. Alta de Nuevo Vehículo</h2>
+    <form id="form-vehiculo" novalidate>
+      <label>Matrícula (Ej: 1234-BCD): <input type="text" id="in-matricula"></label><small id="msg-matricula"></small>
+      <label>Bastidor (VIN 17 chars): <input type="text" id="in-vin"></label><small id="msg-vin"></small>
+      <label>Tarifa/min (Ej: 0.25): <input type="text" id="in-tarifa"></label><small id="msg-tarifa"></small>
+      <button type="submit">Registrar Vehículo</button>
+    </form>
+  </section>
+  <section>
+    <h2>3. Estado de la Flota (<span id="contador-operativos">0</span> operativos)</h2>
+    <div id="contenedor-flota" class="grid-flota"></div>
+  </section>
+  <section>
+    <h2>4. Sincronización Central</h2>
+    <button id="btn-sincronizar">Descargar Flota</button>
+    <button id="btn-cancelar-sync">Abortar</button>
+    <button id="btn-ping-sensores">Test Rápido Sensores</button>
+    <p id="visor-estado"></p>
+  </section>
+  <script src="Dominguez_Jimenez_Carlos_Ej1.js"></script>
+  <script src="Dominguez_Jimenez_Carlos_Ej2.js"></script>
+  <script src="Dominguez_Jimenez_Carlos_Ej3.js"></script>
+  <script src="Dominguez_Jimenez_Carlos_Ej4.js"></script>
+</body>
+</html>

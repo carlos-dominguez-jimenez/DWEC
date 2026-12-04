@@ -1,0 +1,7 @@
+[
+  { "matricula": "1234-KLM", "modelo": "Seat Mii Electric", "bateria": 82, "km": 14500, "tarifaMinuto": 0.26, "disponible": true },
+  { "matricula": "5678-MNP", "modelo": "Renault Zoe", "bateria": 15, "km": 32100, "tarifaMinuto": 0.29, "disponible": false },
+  { "matricula": "9012-BCD", "modelo": "Peugeot e-208", "bateria": 64, "km": 8900, "tarifaMinuto": 0.32, "disponible": true },
+  { "matricula": "3456-FGH", "modelo": "Fiat 500e", "bateria": 91, "km": 5200, "tarifaMinuto": 0.28, "disponible": true },
+  { "matricula": "7890-JKL", "modelo": "Opel Corsa-e", "bateria": 9, "km": 41000, "tarifaMinuto": 0.30, "disponible": false }
+]
