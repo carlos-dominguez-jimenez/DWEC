@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>DWEC Simulacro 2 - Helpdesk IT</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; background: #f8fafc; color: #0f172a; }
+    .bloque { background: white; border: 1px solid #cbd5e1; padding: 15px; margin-bottom: 15px; border-radius: 8px; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 10px; margin-bottom: 8px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #cbd5e1; }
+    .prio-critica { background: #fef2f2; border-left: 5px solid #dc2626; }
+    .prio-alta { background: #fffbeb; border-left: 5px solid #d97706; }
+    .prio-media, .prio-baja { background: #eff6ff; border-left: 5px solid #2563eb; }
+    .ticket-cerrado { text-decoration: line-through; opacity: 0.55; }
+    .err-border { border: 2px solid #dc2626 !important; background: #fef2f2; }
+    .ok-border { border: 2px solid #16a34a !important; background: #f0fdf4; }
+    .aviso-error { color: #dc2626; font-size: 0.9rem; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="bloque">
+    <h2>1. Métricas de Soporte</h2>
+    <button id="btn-metricas">Calcular KPIs en Consola</button>
+  </div>
+  <div class="bloque">
+    <h2>2. Apertura de Ticket</h2>
+    <form id="form-ticket" novalidate>
+      <input type="text" id="txt-codigo" placeholder="Código (INC-000)">
+      <input type="text" id="txt-ip" placeholder="IP Equipo (Ej: 192.168.1.10)">
+      <input type="text" id="txt-hora" placeholder="Hora aviso (HH:MM)">
+      <button type="submit">Validar Ticket</button>
+      <div id="errores-form" class="aviso-error"></div>
+    </form>
+  </div>
+  <div class="bloque">
+    <h2>3. Cola de Trabajo | Coste Pendiente: <span id="coste-pendiente">0.00</span> €</h2>
+    <ul id="lista-tickets"></ul>
+  </div>
+  <div class="bloque">
+    <h2>4. Servidores de Tickets</h2>
+    <button id="btn-cargar-tickets">Cargar JSON</button>
+    <button id="btn-abortar-tickets">Detener Petición</button>
+    <button id="btn-servidor-rapido">Conectar Nodo Más Rápido</button>
+    <div id="log-red"></div>
+  </div>
+  <script src="apellido1_apellido2_nombre_ejercicio1.js"></script>
+  <script src="apellido1_apellido2_nombre_ejercicio2.js"></script>
+  <script src="apellido1_apellido2_nombre_ejercicio3.js"></script>
+  <script src="apellido1_apellido2_nombre_ejercicio4.js"></script>
+</body>
+</html>

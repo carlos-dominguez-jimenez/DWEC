@@ -1,0 +1,6 @@
+[
+  { "codigo": "INC-901", "tecnico": "  ana belen cruz ", "prioridad": "alta", "minutosResolucion": 45, "costeHora": 40, "resuelto": false },
+  { "codigo": "INC-902", "tecnico": "carlos mendez", "prioridad": "baja", "minutosResolucion": 20, "costeHora": 30, "resuelto": true },
+  { "codigo": "INC-903", "tecnico": "elena torres  ", "prioridad": "critica", "minutosResolucion": 120, "costeHora": 55, "resuelto": false },
+  { "codigo": "INC-904", "tecnico": "david navarro", "prioridad": "media", "minutosResolucion": 60, "costeHora": 35, "resuelto": true }
+]
