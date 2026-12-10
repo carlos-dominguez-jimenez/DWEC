@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>DWEC Simulacro Integrador - Emergencias 112</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; background: #f1f5f9; color: #0f172a; }
+    section { background: white; border: 1px solid #cbd5e1; padding: 15px; margin-bottom: 15px; border-radius: 8px; }
+    .grid-unidades { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
+    .card { border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px; }
+    /* Clases del Modelo 1: estado de combustible */
+    .combustible-bajo { border-top: 5px solid #dc2626; background: #fef2f2; }
+    .combustible-ok { border-top: 5px solid #16a34a; background: #f0fdf4; }
+    /* Clases del Modelo 2: prioridad dinámica */
+    .prio-critica { border-left: 6px solid #991b1b; }
+    .prio-alta { border-left: 6px solid #d97706; }
+    .prio-media { border-left: 6px solid #2563eb; }
+    /* Clase visual cuando disponible === false (en misión) */
+    .en-mision { opacity: 0.55; text-decoration: line-through; }
+    /* Clases de validación de formulario */
+    .input-mal { border: 2px solid #dc2626; background: #fef2f2; }
+    .input-bien { border: 2px solid #16a34a; background: #f0fdf4; }
+    small { color: #dc2626; display: block; height: 16px; margin-bottom: 4px; }
+    .aviso-error { color: #dc2626; font-size: 0.9rem; margin-top: 8px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <!-- BLOQUE 1: Algoritmia pura y métodos funcionales -->
+  <section>
+    <h2>1. Telemetría y Auditoría en Memoria</h2>
+    <button id="btn-auditoria">Auditar Flota Médica en Consola</button>
+  </section>
+
+  <!-- BLOQUE 2: Formulario que combina avisos individuales <small> (Modelo 1) y lista acumulada (Modelo 2) -->
+  <section>
+    <h2>2. Alta de Unidad Móvil</h2>
+    <form id="form-unidad" novalidate>
+      <label>Indicativo (Ej: AMB-101): <input type="text" id="in-indicativo"></label><small id="msg-indicativo"></small>
+      <label>Matrícula (Ej: 1234-BCD): <input type="text" id="in-matricula"></label><small id="msg-matricula"></small>
+      <label>IP Centralita (Ej: 192.168.1.10): <input type="text" id="in-ip"></label><small id="msg-ip"></small>
+      <label>Hora Guardia (HH:MM): <input type="text" id="in-hora"></label><small id="msg-hora"></small>
+      <button type="submit">Validar Unidad</button>
+      <div id="errores-form" class="aviso-error"></div>
+    </form>
+  </section>
+
+  <!-- BLOQUE 3: Doble contador dinámico (operativas + coste en misión) y contenedor grid -->
+  <section>
+    <h2>3. Estado de Unidades (<span id="contador-operativas">0</span> operativas | Coste en misión: <span id="coste-activo">0.00</span> €)</h2>
+    <div id="contenedor-unidades" class="grid-unidades"></div>
+  </section>
+
+  <!-- BLOQUE 4: Fetch, AbortController, Promise.allSettled (Modelo 1) y Promise.any (Modelo 2) -->
+  <section>
+    <h2>4. Central de Comunicaciones 112</h2>
+    <button id="btn-sincronizar">Descargar Unidades</button>
+    <button id="btn-cancelar-sync">Abortar</button>
+    <button id="btn-ping-subsistemas">Test Subsistemas (allSettled)</button>
+    <button id="btn-hospital-rapido">Conectar Hospital Rápido (any)</button>
+    <p id="visor-estado"></p>
+  </section>
+
+  <!-- Enlace de los 4 scripts independientes compartiendo ámbito global -->
+  <script src="ej1.js"></script>
+  <script src="ej2.js"></script>
+  <script src="ej3.js"></script>
+  <script src="ej4.js"></script>
+</body>
+</html>

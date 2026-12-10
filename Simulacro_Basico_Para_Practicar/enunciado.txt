@@ -1,0 +1,44 @@
+2º DAW — DESARROLLO WEB EN ENTORNO CLIENTE
+SIMULACRO DE ENTRENAMIENTO (NIVEL BÁSICO / GUIADO)
+Gestor de Tienda de Videojuegos Retro
+
+INSTRUCCIONES
+1. Descomprime este ZIP y abre la carpeta en VS Code con Live Server sobre index.html.
+2. En el ZIP tienes ya creados los archivos ej1.js, ej2.js, ej3.js y ej4.js vacíos con los comentarios guía (// TODO) para que los rellenes tú paso a paso.
+3. Si te atasca algún punto, tienes también la carpeta 'solucion/' dentro del ZIP para comprobar cómo se hace.
+
+================================================================================
+BANCO DE PATRONES REGEX (PARA EL EJERCICIO 2)
+================================================================================
+[Opción A] /^JUE-\d{3}$/          (Prefijo JUE- seguido de 3 dígitos)
+[Opción B] /^\d+\.\d{2}$/        (Precio con punto y 2 decimales, ej: 29.99)
+[Opción C] /^[A-Z]{4}$/            (4 letras mayúsculas)
+
+================================================================================
+EJERCICIO 1: ARRAYS Y BUCLES (ej1.js)
+================================================================================
+- Bucle tradicional: Crea calcularResumen(listaJuegos) usando un bucle for clásico. Debe devolver un objeto con:
+  * totalStock: suma de las unidades (stock) de todos los juegos.
+  * sinStock: cuántos juegos tienen stock === 0.
+- Métodos funcionales: Crea listarOfertas(listaJuegos) encadenando .filter() y .map() para devolver un array de strings solo de los juegos que estén en oferta (oferta === true), con el formato: "SUPER MARIO -> 25.00 €".
+- Botón de prueba: Al pulsar #btn-resumen, si el array global 'juegos' está vacío, haz fetch('juegos.json') y muestra ambos resultados en consola (console.log y console.table).
+
+================================================================================
+EJERCICIO 2: DOM, EVENTOS Y REGEX (ej2.js)
+================================================================================
+- Validación de formulario: Elige las 2 RegEx correctas del banco para const PATRONES = { codigo, precio }. Al enviar #form-juego (preventDefault), valida ambos inputs con .test(), ponles la clase .input-bien o .input-mal y muestra o limpia el aviso en su etiqueta <small>.
+- Renderizado sin reflows: Crea pintarJuegos(listaJuegos) usando createDocumentFragment() para meter tarjetas <div class="card"> en #contenedor-juegos. Si stock === 0 añade la clase 'agotado'. Incluye un botón: <button class="btn-comprar" data-cod="${j.codigo}">Vender 1</button>.
+- Delegación de eventos y .reduce(): Pon un único click en #contenedor-juegos usando e.target.closest('.btn-comprar'). Al pulsar, si el juego tiene stock > 0, réstale 1 al stock, si llega a 0 ponle la clase 'agotado' a la tarjeta, actualiza el contador #total-unidades usando .reduce() y llama a guardarEstado().
+
+================================================================================
+EJERCICIO 3: ALMACENAMIENTO WEB (ej3.js)
+================================================================================
+- Objeto Almacen: Crea const Almacen = { guardar(clave, valor), obtener(clave) } con JSON.stringify y JSON.parse (envuelto en try...catch).
+- Persistencia: Crea guardarEstado() para guardar el array 'juegos' en localStorage bajo la clave 'tienda_retro' y sumar 1 al contador 'ventasSesion' en sessionStorage.
+- Carga inicial: En DOMContentLoaded, si hay datos en localStorage bajo 'tienda_retro', recupéralos en 'juegos' y llama a pintarJuegos(juegos).
+
+================================================================================
+EJERCICIO 4: FETCH Y ASINCRONÍA (ej4.js)
+================================================================================
+- Fetch con control HTTP: Al pulsar #btn-cargar, descarga 'juegos.json' con async/await. Comprueba if (!respuesta.ok) throw new Error('Error HTTP ' + respuesta.status). Muestra 'Cargando...' en #mensaje-estado mientras descarga, y al acabar limpia el mensaje, llama a pintarJuegos(juegos) y guarda en localStorage.
+- Cancelación con AbortController: Crea un AbortController y pasa su signal al fetch. Al pulsar #btn-cancelar, llama a controlador.abort() y captura AbortError en el catch para avisar en #mensaje-estado.

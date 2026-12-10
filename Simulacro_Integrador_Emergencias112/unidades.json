@@ -1,0 +1,7 @@
+[
+  { "indicativo": "AMB-101", "matricula": "1234-KLM", "medico": " dra. marta solis ", "prioridad": "critica", "combustible": 85, "minutosServicio": 45, "costeHora": 85, "disponible": true },
+  { "indicativo": "AMB-102", "matricula": "5678-MNP", "medico": "dr. carlos vega", "prioridad": "alta", "combustible": 14, "minutosServicio": 90, "costeHora": 95, "disponible": false },
+  { "indicativo": "AMB-103", "matricula": "9012-BCD", "medico": " dra. elena torres", "prioridad": "media", "combustible": 62, "minutosServicio": 30, "costeHora": 75, "disponible": true },
+  { "indicativo": "AMB-104", "matricula": "3456-FGH", "medico": "dr. david navarro ", "prioridad": "critica", "combustible": 9, "minutosServicio": 120, "costeHora": 110, "disponible": false },
+  { "indicativo": "AMB-105", "matricula": "7890-JKL", "medico": "dra. laura gomez", "prioridad": "alta", "combustible": 74, "minutosServicio": 60, "costeHora": 80, "disponible": true }
+]

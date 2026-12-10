@@ -1,0 +1,6 @@
+[
+  { "codigo": "JUE-101", "titulo": "Super Mario World", "precio": 25.00, "stock": 4, "oferta": true },
+  { "codigo": "JUE-102", "titulo": "Sonic The Hedgehog", "precio": 18.50, "stock": 0, "oferta": false },
+  { "codigo": "JUE-103", "titulo": "The Legend of Zelda", "precio": 35.00, "stock": 2, "oferta": true },
+  { "codigo": "JUE-104", "titulo": "Street Fighter II", "precio": 22.00, "stock": 5, "oferta": false }
+]

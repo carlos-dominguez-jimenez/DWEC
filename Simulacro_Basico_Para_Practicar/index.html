@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulacro Nivel Básico - Tienda Retro</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; background: #f1f5f9; color: #1e293b; }
+    section { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #cbd5e1; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+    .card { border: 1px solid #94a3b8; padding: 12px; border-radius: 6px; background: #f8fafc; }
+    .agotado { opacity: 0.5; border-left: 5px solid #dc2626; background: #fef2f2; }
+    .input-mal { border: 2px solid #dc2626; background: #fef2f2; }
+    .input-bien { border: 2px solid #16a34a; background: #f0fdf4; }
+    small { color: #dc2626; display: block; height: 16px; margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+  <section>
+    <h2>1. Estadísticas en Consola</h2>
+    <button id="btn-resumen">Ver Resumen en Consola</button>
+  </section>
+
+  <section>
+    <h2>2. Validar Nuevo Juego</h2>
+    <form id="form-juego" novalidate>
+      <label>Código (Ej: JUE-105): <input type="text" id="in-codigo"></label><small id="msg-codigo"></small>
+      <label>Precio (Ej: 29.99): <input type="text" id="in-precio"></label><small id="msg-precio"></small>
+      <button type="submit">Comprobar</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>3. Catálogo (<span id="total-unidades">0</span> unidades en stock)</h2>
+    <div id="contenedor-juegos" class="grid"></div>
+  </section>
+
+  <section>
+    <h2>4. Sincronización</h2>
+    <button id="btn-cargar">Cargar Juegos</button>
+    <button id="btn-cancelar">Cancelar</button>
+    <p id="mensaje-estado"></p>
+  </section>
+
+  <script src="ej1.js"></script>
+  <script src="ej2.js"></script>
+  <script src="ej3.js"></script>
+  <script src="ej4.js"></script>
+</body>
+</html>

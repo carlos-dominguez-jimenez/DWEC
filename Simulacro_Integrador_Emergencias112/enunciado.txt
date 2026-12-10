@@ -1,0 +1,91 @@
+2º DAW — DESARROLLO WEB EN ENTORNO CLIENTE
+SIMULACRO DE EXAMEN - MODELO INTEGRADOR (FUSIÓN MODELOS 1 Y 2)
+Centro de Operaciones de Emergencias Médicas y Ambulancias (112)
+Tiempo recomendado: 100-120 min
+
+INSTRUCCIONES Y ESTRUCTURA DE TRABAJO
+1. Crea una carpeta de trabajo llamada simulacro-emergencias-tuNombre y guarda en su interior los archivos index.html y unidades.json proporcionados en este ZIP. Ábrela en VS Code y arranca Live Server.
+2. Entrega los 4 archivos de código JavaScript independientes con la siguiente nomenclatura:
+   - apellido1_apellido2_nombre_ejercicio1.js (Algoritmia y Arrays - 2.5 pts)
+   - apellido1_apellido2_nombre_ejercicio2.js (DOM, Eventos y RegEx - 2.5 pts)
+   - apellido1_apellido2_nombre_ejercicio3.js (Almacenamiento Web - 2.0 pts)
+   - apellido1_apellido2_nombre_ejercicio4.js (Asincronía, Fetch y Concurrencia - 3.0 pts)
+
+================================================================================
+BANCO DE PATRONES REGEX DISPONIBLES (PARA EL EJERCICIO 2)
+================================================================================
+[Opción A] /^([01]\d|2[0-3]):[0-5]\d$/        | [Opción D] /^[A-HJ-NPR-Z0-9]{17}$/
+[Opción B] /^\d{4}-[B-DF-HJ-NP-TV-Z]{3}$/     | [Opción E] /^(\d{1,3}\.){3}\d{1,3}$/
+[Opción C] /^AMB-\d{3}$/                      | [Opción F] /^\d+\.\d{2}$/
+
+================================================================================
+EJERCICIO 1: ALGORITMIA Y PROCESAMIENTO DE DATOS (2.5 Puntos)
+================================================================================
+Archivo: apellido1_apellido2_nombre_ejercicio1.js
+Trabaja en memoria pura sin manipular el DOM.
+
+- Bucle tradicional (Fusión Modelo 1 + Modelo 2): Implementa auditarFlotaMedica(arrayUnidades) recorriendo el array mediante un bucle for clásico (prohibido usar .filter(), .reduce() o .forEach() en esta función). Calcula y devuelve un objeto con:
+  1) mediaCombustible: porcentaje medio de combustible de todas las ambulancias (Modelo 1).
+  2) unidadMayorCoste: el objeto completo de la unidad con mayor coste de intervención calculado como (minutosServicio / 60) * costeHora (Modelo 2).
+  3) alertaUrgente: el número total de unidades que cumplen (combustible < 20) O que siguen en servicio activo (disponible === false) (Modelo 1 + 2).
+
+- Transformación funcional (Fusión Modelo 1 + Modelo 2): Implementa generarParteOperativo(arrayUnidades) encadenando .filter() y .map() para devolver únicamente las unidades disponibles (disponible === true). Elimina los espacios sobrantes del nombre del médico con .trim(), pásalo a mayúsculas y devuelve strings con el formato:
+  "[CRITICA] DRA. MARTA SOLIS -> 85.00 €/hora (0.75h)"
+
+- Ejecución de prueba: Vincula el evento click de #btn-auditoria para ejecutar ambas funciones sobre los datos y mostrar los resultados en consola (console.log y console.table).
+
+================================================================================
+EJERCICIO 2: DOM, EVENTOS Y SELECCIÓN DE REGEX (2.5 Puntos)
+================================================================================
+Archivo: apellido1_apellido2_nombre_ejercicio2.js
+
+- Validación de formulario (Fusión Modelo 1 + Modelo 2): Selecciona las 4 expresiones regulares correctas del banco y asígnalas a const PATRONES = { indicativo, matricula, ip, hora }.
+  * indicativo: prefijo literal AMB- seguido de 3 dígitos (Opción C).
+  * matricula: 4 dígitos, guion y 3 consonantes mayúsculas (Opción B).
+  * ip: 4 bloques numéricos separados por puntos (Opción E).
+  * hora: formato 24 horas válido de 00:00 a 23:59 (Opción A).
+  Intercepta el submit de #form-unidad con e.preventDefault(), evalúa con .test(), marca cada input con .input-bien o .input-mal, escribe o limpia su aviso individual en su etiqueta <small id="msg-..."> Y además lista el resumen de errores detectados dentro de #errores-form.
+
+- Renderizado sin reflows: Crea renderizarUnidades(arrayUnidades) para generar tarjetas <article class="card"> dentro de #contenedor-unidades mediante createDocumentFragment() en una única inserción sobre el DOM (prohibido usar innerHTML += en bucle).
+  * Aplica la clase combustible-bajo si combustible < 20 o combustible-ok en caso contrario.
+  * Aplica también la clase de prioridad dinámica prio-${u.prioridad} (prio-critica, prio-alta, prio-media).
+  * Añade la clase en-mision si disponible === false.
+  * Incluye el botón: <button class="btn-toggle" data-ind="${u.indicativo}">Cambiar Estado</button>.
+
+- Delegación de eventos y doble cálculo con .reduce(): Registra un único evento click en #contenedor-unidades usando e.target.closest('.btn-toggle') para alternar la propiedad booleana disponible de la unidad, alternar su clase visual en-mision y actualizar DOS contadores en pantalla usando .reduce():
+  1) #contador-operativas: total de unidades con disponible === true.
+  2) #coste-activo: suma económica ((minutosServicio / 60) * costeHora) de las unidades que están en misión (!u.disponible) con 2 decimales.
+
+================================================================================
+EJERCICIO 3: PERSISTENCIA EN LOCALSTORAGE Y SESIÓN (2.0 Puntos)
+================================================================================
+Archivo: apellido1_apellido2_nombre_ejercicio3.js
+
+- Servicio seguro con try...catch: Implementa el objeto AlmacenEmergencias con los métodos guardar(clave, valor) y obtener(clave) serializando con JSON.stringify() y deserializando con JSON.parse(). Protege la lectura con try...catch ante posibles datos corruptos sin detener la ejecución.
+
+- Persistencia bidireccional en localStorage: Guarda el array de unidades bajo la clave 'dwec_emergencias_112' cada vez que se descarguen datos o se cambie el estado de una ambulancia. Al cargarse el documento (DOMContentLoaded), recupera los datos si existen y llama a renderizarUnidades().
+
+- Auditoría completa en sessionStorage (Fusión Modelo 1 + Modelo 2): Cada vez que se alterne el estado de una unidad:
+  1) Incrementa en 1 un contador numérico bajo la clave 'cambiosSesion' (Modelo 1).
+  2) Guarda la hora exacta de la modificación usando new Date().toLocaleTimeString() bajo la clave 'ultimaAccion' (Modelo 2).
+
+================================================================================
+EJERCICIO 4: ASINCRONÍA, FETCH Y CONCURRENCIA TOTAL (3.0 Puntos)
+================================================================================
+Archivo: apellido1_apellido2_nombre_ejercicio4.js
+
+- Fetch local y control HTTP: Al pulsar #btn-sincronizar, ejecuta una función asíncrona (async/await) que solicite 'unidades.json'. Comprueba obligatoriamente if (!respuesta.ok) lanzando un error con el código HTTP. Informa en #visor-estado mientras la descarga esté en curso; al completarse, limpia el aviso, renderiza las tarjetas y guarda en localStorage.
+
+- Cancelación con AbortController: Instancia un AbortController pasando su signal al fetch(). Al pulsar #btn-cancelar-sync, cancela la petición en curso con abort() y captura en el catch el error AbortError para informar en #visor-estado.
+
+- Concurrencia 1 — Diagnóstico con Promise.allSettled (Modelo 1): Al pulsar #btn-ping-subsistemas, lanza 3 promesas en paralelo mediante Promise.allSettled():
+  1) fetch('unidades.json') parseado a JSON,
+  2) una promesa con setTimeout de 600 ms que resuelva con { subsistema: 'Radio TETRA', estado: 'OK' }, y
+  3) una promesa que tras 300 ms rechace con new Error('Fallo en telemetría ECG').
+  Recorre el array de resultados e imprime en consola qué subsistemas respondieron (fulfilled) y cuáles fallaron (rejected).
+
+- Concurrencia 2 — Redundancia con Promise.any (Modelo 2): Al pulsar #btn-hospital-rapido, ejecuta Promise.any() con 3 promesas simulando servidores hospitalarios:
+  1) una promesa que rechace inmediatamente con new Error('Servidor Hospital Norte caído'),
+  2) una promesa con setTimeout de 850 ms que resuelva con 'Conectado a Hospital Sur (850ms)', y
+  3) una promesa con setTimeout de 350 ms que resuelva con 'Conectado a Hospital Centro (350ms)'.
+  Muestra en #visor-estado la respuesta del primer servidor disponible (y captura AggregateError si fallan todos).
