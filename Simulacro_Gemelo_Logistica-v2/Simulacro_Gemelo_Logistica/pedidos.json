@@ -1,0 +1,6 @@
+[
+  { "codigo": "PED-401", "repartidor": " laura gomez", "urgencia": "express", "minutosEntrega": 25, "tarifaHora": 18, "entregado": false },
+  { "codigo": "PED-402", "repartidor": "marcos ruiz ", "urgencia": "normal", "minutosEntrega": 50, "tarifaHora": 15, "entregado": true },
+  { "codigo": "PED-403", "repartidor": " sofia lopez ", "urgencia": "urgente", "minutosEntrega": 40, "tarifaHora": 22, "entregado": false },
+  { "codigo": "PED-404", "repartidor": "javier perez", "urgencia": "baja", "minutosEntrega": 90, "tarifaHora": 12, "entregado": true }
+]

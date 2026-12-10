@@ -1,0 +1,7 @@
+[
+  { "isbn": "978-84-204", "titulo": "El Quijote", "paginas": 1345, "ejemplares": 12, "multaDia": 0.50, "disponible": true },
+  { "isbn": "978-84-376", "titulo": "La Casa de Bernarda Alba", "paginas": 192, "ejemplares": 2, "multaDia": 0.35, "disponible": false },
+  { "isbn": "978-84-975", "titulo": "Cien Años de Soledad", "paginas": 496, "ejemplares": 8, "multaDia": 0.45, "disponible": true },
+  { "isbn": "978-84-450", "titulo": "El Señor de los Anillos", "paginas": 1272, "ejemplares": 15, "multaDia": 0.60, "disponible": true },
+  { "isbn": "978-84-663", "titulo": "1984", "paginas": 328, "ejemplares": 1, "multaDia": 0.40, "disponible": false }
+]

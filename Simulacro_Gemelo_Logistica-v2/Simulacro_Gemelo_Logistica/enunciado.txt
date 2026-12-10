@@ -1,0 +1,63 @@
+2º DAW — DESARROLLO WEB EN ENTORNO CLIENTE
+SIMULACRO DE EXAMEN - MODELO GEMELO 2
+Gestor de Logística y Rutas de Reparto (Tiempo recomendado: 100-120 min)
+
+INSTRUCCIONES Y ESTRUCTURA DE TRABAJO
+1. Crea una carpeta de trabajo llamada simulacro-logistica-tuNombre y guarda en su interior los archivos index.html y pedidos.json proporcionados en este ZIP. Ábrela en VS Code y arranca Live Server.
+2. Entrega los 4 archivos de código JavaScript independientes con la siguiente nomenclatura:
+   - apellido1_apellido2_nombre_ejercicio1.js (Algoritmia y Arrays - 2.5 pts)
+   - apellido1_apellido2_nombre_ejercicio2.js (DOM, Eventos y RegEx - 2.5 pts)
+   - apellido1_apellido2_nombre_ejercicio3.js (Almacenamiento Web - 2.0 pts)
+   - apellido1_apellido2_nombre_ejercicio4.js (Asincronía, Fetch y Concurrencia - 3.0 pts)
+
+================================================================================
+BANCO DE PATRONES REGEX DISPONIBLES (PARA EL EJERCICIO 2)
+================================================================================
+[Opción A] /^([01]\d|2[0-3]):[0-5]\d$/      | [Opción D] /^[A-Z]{3}-\d{4}$/
+[Opción B] /^PED-\d{3}$/                    | [Opción E] /^\d{2}\/\d{2}\/\d{4}$/
+[Opción C] /^\d{5}$/                        | [Opción F] /^#[0-9A-Fa-f]{6}$/
+
+================================================================================
+EJERCICIO 1: LÓGICA PURA Y PROCESAMIENTO DE DATOS (2.5 Puntos)
+================================================================================
+Archivo: apellido1_apellido2_nombre_ejercicio1.js
+Trabaja en memoria pura sin tocar el DOM.
+
+- Bucle tradicional: Implementa analizarLogistica(arrayPedidos) recorriendo los pedidos mediante un bucle for clásico (prohibido usar .reduce() o .forEach() en esta función). Calcula y devuelve un objeto con: el total de minutos invertidos en todos los pedidos (totalMinutos), el objeto completo del pedido con mayor coste económico ((minutosEntrega / 60) * tarifaHora) bajo la clave pedidoMayorCoste, y el número de pedidos que aún siguen sin entregar (entregado === false) bajo la clave pendientes.
+
+- Transformación funcional: Implementa formatearRepartidoresActivos(arrayPedidos) encadenando .filter() y .map() para devolver únicamente los pedidos no entregados (entregado === false), eliminando espacios sobrantes del nombre del repartidor con .trim(), pasando el texto a mayúsculas y devolviendo strings con el formato: "[EXPRESS] LAURA GOMEZ 0.42h".
+
+- Botón de prueba: Vincula el evento click de #btn-metricas para ejecutar ambas funciones y mostrar los resultados en consola (console.table).
+
+================================================================================
+EJERCICIO 2: DOM, EVENTOS Y SELECCIÓN DE REGEX (2.5 Puntos)
+================================================================================
+Archivo: apellido1_apellido2_nombre_ejercicio2.js
+
+- Validación de formulario: Asigna la expresión regular correcta del banco a cada propiedad en const VALIDACIONES = { codigo, cp, fecha }. Código exige el prefijo literal PED- seguido de 3 dígitos; Código Postal exige exactamente 5 dígitos numéricos; y Fecha de entrega exige formato DD/MM/AAAA. Intercepta el submit de #form-pedido con e.preventDefault(), marca los inputs con .err-border o .ok-border y lista los errores detectados en #errores-form.
+
+- Renderizado sin reflows: Crea dibujarRuta(arrayPedidos) para insertar elementos <li> dentro de #lista-pedidos mediante createDocumentFragment() o createElement() en una única operación sobre el DOM (prohibido usar innerHTML += en bucle). Aplica las clases urg-express, urg-urgente, urg-normal o urg-baja según la urgencia, añade pedido-entregado si entregado === true e incorpora el botón: <button class="btn-entregar" data-cod="${p.codigo}">Entregar</button>.
+
+- Delegación de eventos y cálculo con .reduce(): Registra un único evento click en #lista-pedidos usando e.target.closest('.btn-entregar') para marcar el pedido como entregado en el array (entregado = true), añadir la clase pedido-entregado al <li> y actualizar #coste-pendiente sumando con .reduce() exclusivamente el coste de los pedidos pendientes (!entregado).
+
+================================================================================
+EJERCICIO 3: PERSISTENCIA EN LOCALSTORAGE Y SESIÓN (2.0 Puntos)
+================================================================================
+Archivo: apellido1_apellido2_nombre_ejercicio3.js
+
+- Módulo seguro con try...catch: Crea el objeto MemoriaLocal con los métodos set(clave, valor) y get(clave) serializando con JSON.stringify() y deserializando con JSON.parse(). Protege la lectura con try...catch ante posibles datos corruptos.
+
+- Persistencia bidireccional: Guarda la ruta de pedidos en localStorage bajo la clave 'logistica_ruta' cada vez que se cargue el archivo JSON o se entregue un pedido. Al cargar la web (DOMContentLoaded), recupera los datos si existen y llama a dibujarRuta().
+
+- Registro de actividad en sessionStorage: Guarda en sessionStorage la clave 'ultimaEntrega' con la hora formateada (new Date().toLocaleTimeString()) cada vez que el repartidor marque un envío como entregado.
+
+================================================================================
+EJERCICIO 4: FETCH, CANCELACIÓN Y CONCURRENCIA (3.0 Puntos)
+================================================================================
+Archivo: apellido1_apellido2_nombre_ejercicio4.js
+
+- Fetch local y control HTTP: Al pulsar #btn-cargar-pedidos, ejecuta una función asíncrona (async/await) que solicite 'pedidos.json'. Comprueba if (!respuesta.ok) lanzando un error con el código HTTP. Informa en #log-red mientras la descarga esté pendiente; al completarse, limpia el aviso, pinta la lista y guarda en localStorage.
+
+- Cancelación con AbortController: Emplea un AbortController pasando su signal al fetch(). Al pulsar #btn-abortar-pedidos, cancela la petición en curso con abort() y captura en el catch el error AbortError para mostrar un aviso controlado en #log-red.
+
+- Redundancia con Promise.any: Al pulsar #btn-almacen-rapido, ejecuta Promise.any() con 3 promesas simulando servidores de almacén: 1) una promesa que rechace inmediatamente con new Error('Almacén Norte sin conexión'), 2) una promesa con setTimeout de 850 ms que resuelva con 'Conectado a Almacén Sur (850ms)', y 3) una promesa con setTimeout de 350 ms que resuelva con 'Conectado a Almacén Centro (350ms)'. Muestra en #log-red la respuesta del primer servidor disponible (y captura AggregateError en caso de fallo total).

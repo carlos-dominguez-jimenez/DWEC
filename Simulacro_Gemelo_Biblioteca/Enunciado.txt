@@ -1,0 +1,23 @@
+2º DAW — DESARROLLO WEB EN ENTORNO CLIENTE
+SIMULACRO DE EXAMEN - MODELO GEMELO
+Panel de Control de Gestión de Biblioteca y Préstamos (Tiempo recomendado: 100-120 min)
+INSTRUCCIONES Y ESTRUCTURA DE TRABAJO
+
+Ejercicio 1: Algoritmia y Tratamiento de Arrays (2.5 Puntos)
+Bucle tradicional: Implementa auditarStock(listaLibros) recorriendo el array
+mediante un bucle for o while clásico (prohibido usar métodos de orden superior
+como .filter() o .reduce() en esta función). Debe calcular y devolver un objeto con:
+la media de páginas de todo el catálogo (mediaPaginas), el objeto completo del libro con
+más páginas acumuladas (libroMasLargo) y el número total de libros que necesitan
+reposición urgente (ejemplares < 3) bajo la clave reposicionUrgente.
+
+Transformación funcional: Implementa generarEtiquetasMulta(listaLibros)
+encadenando .filter() y .map() para obtener un array de strings únicamente de los
+ibros disponibles (disponible === true). Cada string debe mostrar el título en
+mayúsculas y el importe de la multa por semana (7 días) con 2 decimales: "EL QUIJOTE -
+> 3.50 €/semana".
+
+Ejecución de prueba: Asocia un evento click al botón #btn-estadisticas que
+invoque ambas funciones sobre los datos y muestre los resultados por consola
+(console.log / console.table).
+

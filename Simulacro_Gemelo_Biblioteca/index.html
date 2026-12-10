@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>DWEC Simulacro Gemelo - Biblioteca</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; background: #f1f5f9; color: #1e293b; }
+    section { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; }
+    .grid-catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+    .card { border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px; }
+    .stock-bajo { border-left: 5px solid #dc2626; background: #fef2f2; }
+    .stock-ok { border-left: 5px solid #16a34a; background: #f0fdf4; }
+    .inactivo { opacity: 0.5; }
+    .input-mal { border: 2px solid #dc2626; background: #fef2f2; }
+    .input-bien { border: 2px solid #16a34a; background: #f0fdf4; }
+    small { color: #dc2626; display: block; height: 16px; }
+  </style>
+</head>
+<body>
+  <section>
+    <h2>1. Estadísticas en Memoria</h2>
+    <button id="btn-estadisticas">Analizar Catálogo en Consola</button>
+  </section>
+
+  <section>
+    <h2>2. Alta de Nuevo Libro</h2>
+    <form id="form-libro" novalidate>
+      <label>Código Sala (Ej: 45-BCD): <input type="text" id="in-codigo"></label><small id="msg-codigo"></small>
+      <label>ISBN Corto (10 dígitos): <input type="text" id="in-isbn"></label><small id="msg-isbn"></small>
+      <label>Multa/día (Ej: 0.50): <input type="text" id="in-multa"></label><small id="msg-multa"></small>
+      <button type="submit">Registrar Libro</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>3. Estado del Catálogo (<span id="contador-disponibles">0</span> disponibles)</h2>
+    <div id="contenedor-catalogo" class="grid-catalogo"></div>
+  </section>
+
+  <section>
+    <h2>4. Sincronización Central</h2>
+    <button id="btn-sincronizar">Descargar Catálogo</button>
+    <button id="btn-cancelar-sync">Abortar</button>
+    <button id="btn-ping-servicios">Test Rápido Servicios</button>
+    <p id="visor-estado"></p>
+  </section>
+
+  <script src="ej1.js"></script>
+  <script src="ej2.js"></script>
+  <script src="ej3.js"></script>
+  <script src="ej4.js"></script>
+</body>
+</html>
